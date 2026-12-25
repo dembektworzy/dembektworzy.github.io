@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060b24">
+<title>Rocky kradnie słowa</title>
+<meta name="description" content="Gra w przeglądarce. Rocky zabiera rzeczom słowa i daje je innym, a świat od razu się zmienia. 17 poziomów.">
+<meta property="og:title" content="Rocky kradnie słowa">
+<meta property="og:description" content="Gra w przeglądarce. Rocky zabiera rzeczom słowa i daje je innym, a świat od razu się zmienia. 17 poziomów.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dembektworzy.github.io/rocky">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Crect width='14' height='14' fill='%231540d8'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%238d99b8'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%23060b24'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%238d99b8'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%23f0c48c'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%23f0c48c'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%23f0c48c'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23060b24'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%238d99b8'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%238d99b8'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23f0c48c'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%23f0c48c'/%3E%3Crect x='10' y='8' width='1' height='1' fill='%23f0c48c'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23f0c48c'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%238d99b8'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%238d99b8'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%238d99b8'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23d8386c'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%23d8386c'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23d8386c'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%23f0c48c'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%238d99b8'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%238d99b8'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='9' y='10' width='1' height='1' fill='%23c8823f'/%3E%3Crect x='10' y='10' width='1' height='1' fill='%23f0c48c'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; --rogi: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body { background: #060b24; color: #ffffff; font: 1.05rem/1.45 "Segoe UI Variable Text", "Segoe UI", -apple-system, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  button { border: 0; color: #ffffff; font: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  :focus-visible { outline: 3px solid #ffffff; outline-offset: -5px; }
+  #gra { position: fixed; inset: 0; outline: 0; }
+  canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  #napisy { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  #napisy > * { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+
+  .slowo { padding: 0.05em 0.6em 0.12em; background: #ffffff; color: #060b24; clip-path: var(--rogi); font-size: clamp(1.05rem, 2.7vh, 1.6rem); font-weight: 700; letter-spacing: -0.01em; }
+  .slowo[data-s="wielki"] { background: #a9bcff; }
+  .slowo[data-s="goracy"], .slowo[data-s="zly"] { background: #a3264d; color: #ffffff; }
+  .slowo.brzuch { font-size: clamp(0.85rem, 2vh, 1.15rem); }
+  .podp { display: flex; align-items: center; gap: 0.5em; opacity: 0; font-weight: 600; text-shadow: 0 2px 0 #060b24, 0 -1px 0 #060b24, 2px 0 0 #060b24, -2px 0 0 #060b24; transition: opacity 0.15s; }
+  .podp.widac { opacity: 1; }
+  kbd { min-width: 1.7em; padding: 0 0.4em; background: #060b24; box-shadow: inset 0 0 0 2px #ffffff; font: inherit; text-align: center; text-shadow: none; }
+
+  #kod { position: absolute; left: 1.25rem; bottom: 1.1rem; font: 1rem/1.6 "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace; color: #8ea6ff; pointer-events: none; }
+  #kod div:last-child { color: #ffffff; }
+  #kod div { animation: wpis 0.25s ease-out; }
+  @keyframes wpis { from { transform: translateY(0.6em); opacity: 0; } }
+  .gora { position: absolute; top: 0.75rem; right: 0.75rem; display: flex; gap: 0.25rem; }
+  .gora button { white-space: nowrap; }
+  #tytul { position: absolute; left: 1.25rem; top: 1.1rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; pointer-events: none; }
+  .gora button { min-height: 44px; padding: 0 0.9rem; background: #060b24; clip-path: var(--rogi); }
+  .gora button:hover { background: #17234f; }
+
+  #koniec { position: absolute; left: 50%; top: 50%; width: min(30rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; padding: 1.5rem 1.75rem 1.75rem; transform: translate(-50%, -50%); background: #060b24; clip-path: var(--rogi); }
+  #koniec[hidden] { display: none; }
+  #koniec h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; letter-spacing: -0.03em; }
+  #koniec pre { margin: 1rem 0; padding: 0.75rem 1rem; background: #17234f; font: 1rem/1.6 "Cascadia Mono", Consolas, Menlo, monospace; white-space: pre-wrap; }
+  #koniec button { min-height: 52px; margin-top: 1.25rem; padding: 0 1.4rem; background: #a3264d; clip-path: var(--rogi); font-weight: 650; }
+  #koniec button:hover { background: #bd3560; }
+
+  .slowo[data-s="swiecacy"] { background: #f0c48c; }
+  #koniec .rzad { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  #koniec .rzad button { margin-top: 0; }
+  #koniec button.inaczej { background: #17234f; }
+  #koniec button.inaczej:hover { background: #2c3f86; }
+  #koniec .ile { margin-top: 0.75rem; color: #a9bcff; }
+  #koniec .wsk:not(:empty) { margin-top: 1rem; }
+  #koniec ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; margin-top: 1rem; padding: 0; list-style: none; }
+  #koniec ol button { width: 100%; min-height: 44px; margin: 0; padding: 0.2rem 0.8rem; line-height: 1.2; background: #17234f; text-align: left; }
+  #koniec ol button.tu { background: #a3264d; }
+  #koniec ol button:disabled { color: #8b96b8; background: #0e1738; cursor: default; }
+
+  @media (min-width: 700px) { #koniec.lista { width: min(46rem, calc(100% - 2rem)); } #koniec ol { grid-template-columns: 1fr 1fr 1fr; } }
+  @media (max-height: 480px) { #koniec ol { grid-template-columns: 1fr 1fr 1fr; margin-top: 0.5rem; } #koniec pre { white-space: normal; } #koniec .rzad { margin-top: 0.6rem; } #koniec .ile { margin-top: 0.3rem; } }
+  @media (max-width: 360px) { .gora button { padding: 0 0.6rem; font-size: 0.95rem; } }
+
+  .stery { display: none; }
+  @media (pointer: coarse), (max-width: 640px) {
+    #gra { bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .stery { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 1.25fr 1.25fr 1.1fr; gap: 6px; height: calc(96px + env(safe-area-inset-bottom)); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
+    .stery button { padding: 0; background: #17234f; clip-path: var(--rogi); font-weight: 650; touch-action: none; }
+    .stery button.trzymany { background: #2c3f86; }
+    .stery .slow { background: #a3264d; }
+    .stery .slow:disabled { background: #17234f; color: #8b96b8; }
+    .stery svg { width: 28px; height: 28px; fill: #ffffff; vertical-align: middle; }
+    #kod { left: 0.75rem; bottom: 0.6rem; font-size: 0.85rem; }
+    .podp { display: none; }
+    #tytul { left: 0.75rem; top: 3.9rem; font-size: 1.05rem; }
+    .gora { left: 0.5rem; right: 0.5rem; justify-content: flex-end; }
+  }
+  @media (max-height: 480px) { #koniec { width: min(38rem, calc(100% - 1rem)); max-height: calc(100% - 0.5rem); padding: 0.6rem 1.1rem 0.8rem; } #koniec h1 { font-size: 1.4rem; } #koniec pre { margin: 0.4rem 0; padding: 0.3rem 0.8rem; font-size: 0.85rem; line-height: 1.4; } #koniec p { font-size: 0.9rem; line-height: 1.3; } #koniec button { min-height: 44px; margin-top: 0.5rem; } }
+  @media (prefers-reduced-motion: reduce) { #kod div { animation: none; } }
+</style>
+</head>
+<body>
+<main id="gra" tabindex="-1" role="application" aria-label="Rocky idzie strzałkami i skacze spacją. E zabiera albo oddaje słowo, Q połyka je lub wypluwa.">
+  <canvas></canvas>
+  <div id="napisy" aria-hidden="true"></div>
+  <div id="kod" role="log" aria-label="Zmiany w świecie zapisane jako kod"></div>
+  <p id="tytul"></p>
+  <div class="gora"><button type="button" id="poziomy">Poziomy</button><button type="button" id="dzwiek">Dźwięk: tak</button><button type="button" id="odnowa">Od nowa</button></div>
+  <section id="koniec" hidden></section>
+</main>
+<div class="stery">
+  <button type="button" data-k="lewo" aria-label="W lewo"><svg viewBox="0 0 10 10"><path d="M7 1v8H6V8H5V7H4V6H3V4h1V3h1V2h1V1z"/></svg></button>
+  <button type="button" data-k="prawo" aria-label="W prawo"><svg viewBox="0 0 10 10"><path d="M3 1v8h1V8h1V7h1V6h1V4H6V3H5V2H4V1z"/></svg></button>
+  <button type="button" class="slow" data-k="e">weź</button>
+  <button type="button" class="slow" data-k="q">połknij</button>
+  <button type="button" data-k="skok" aria-label="Skok"><svg viewBox="0 0 10 10"><path d="M1 7h8V6H8V5H7V4H6V3H4v1H3v1H2v1H1z"/></svg></button>
+</div>
+
+<script>
+"use strict";
+const $ = q => document.querySelector(q), los = (a, b) => a + Math.random() * (b - a);
+const spokojnie = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- słowa i rzeczy ---------- */
+const G = 900, FORMY = {}, KODOWE = {};
+for (const [n, m, z, x] of [["wielki", "wielki", "wielka", "wielkie"], ["lekki", "lekki", "lekka", "lekkie"], ["zly", "zły", "zła", "złe"], ["skoczny", "skoczny", "skoczna", "skoczne"], ["goracy", "gorący", "gorąca", "gorące"], ["szybki", "szybki", "szybka", "szybkie"], ["spiacy", "śpiący", "śpiąca", "śpiące"], ["swiecacy", "świecący", "świecąca", "świecące"], ["dziurawy", "dziurawy", "dziurawa", "dziurawe"], ["ciezki", "ciężki", "ciężka", "ciężkie"], ["lodowaty", "lodowaty", "lodowata", "lodowate"], ["niewidzialny", "niewidzialny", "niewidzialna", "niewidzialne"]]) {
+  const bez = t => t.replace(/[ąćęłńóśźż]/g, q => "acelnoszz"["ąćęłńóśźż".indexOf(q)]);
+  FORMY[n] = { m, z, n: x }; KODOWE[n] = { m: bez(m), z: bez(z), n: bez(x) };
+}
+// r: rodzaj, a/b: rozmiar mały i wielki, wal: 1 = zagradza drogę gdy wielki, 2 = zawsze
+const K = {
+  grzyb: { r: "m", a: [14, 12], b: [58, 66], wal: 1 }, chmura: { r: "z", a: [36, 15], b: [96, 38] }, deska: { r: "z", a: [24, 4], b: [172, 7], kotw: 0 },
+  kot: { r: "m", a: [16, 11], b: [58, 40] }, kamien: { r: "m", a: [20, 14], b: [56, 38], wal: 1 }, zaba: { r: "z", a: [16, 11], b: [56, 38] },
+  jezioro: { r: "n", a: [130, 40], b: [130, 40], kotw: 0, st: 1 }, lod: { r: "m", a: [26, 122], b: [40, 150], wal: 2, st: 1 }, balwan: { r: "m", a: [20, 30], b: [44, 66] },
+  slimak: { r: "m", a: [30, 18], b: [66, 40] }, zajac: { r: "m", a: [14, 14], b: [44, 44] }, smok: { r: "m", a: [62, 52], b: [92, 78], wal: 2 },
+  sowa: { r: "z", a: [14, 16], b: [44, 50] }, balon: { r: "m", a: [14, 22], b: [46, 72] }, lampa: { r: "z", a: [10, 32], b: [24, 76] },
+  duch: { r: "m", a: [30, 46], b: [52, 80] }, cma: { r: "z", a: [14, 10], b: [48, 34] }, ser: { r: "m", a: [24, 17], b: [66, 46] },
+  mur: { r: "m", a: [22, 84], b: [44, 130], wal: 2, st: 1 }, krata: { r: "z", a: [270, 5], b: [270, 9], kotw: 0, st: 1 }, ksiezyc: { r: "m", a: [84, 84], b: [120, 120], ins: 0.15, zas: 72 }, ognisko: { r: "n", a: [18, 16], b: [54, 48] },
+  przycisk: { r: "m", a: [28, 6], b: [54, 9], st: 1 }, brama: { r: "z", a: [16, 112], b: [30, 130], wal: 2, st: 1 },
+};
+
+/* ---------- poziomy ---------- teren: [od, do, wysokość], przerwa = przepaść */
+const POZIOMY = [
+  { t: "Wielki grzyb", teren: [[0, 350, 0], [350, 540, -70]], dom: 440, rz: [["grzyb", 150, "wielki"], ["kamien", 300]],
+    regula: "if (kamien.wielki) { kamien.rozmiar = 4; }", opis: "To samo słowo działa inaczej, zależnie od tego, komu je dasz.", wsk: "Zabierz grzybowi „wielki” i zastanów się, co jeszcze mogłoby urosnąć." },
+  { t: "Żaba", teren: [[0, 425, 0], [425, 620, -104]], dom: 520, rz: [["zaba", 130, "skoczny"], ["kamien", 360, "wielki"]],
+    regula: "if (zaba.skoczna) { zaba.skacz(); }", opis: "„if” znaczy „jeśli”. Program sprawdza to bez przerwy.", wsk: "Żaba może się obejść bez skakania. Kamień albo Rocky niekoniecznie." },
+  { t: "Zły kot", teren: [[0, 300, 0], [430, 610, 0], [610, 780, -78]], dom: 706, rz: [["grzyb", 128, "wielki"], ["chmura", 222, "lekki"], ["deska", 280], ["kot", 558, "zly"]],
+    regula: "if (kot.zly && rocky.blisko) { kot.syczy(); }", opis: "„&&” znaczy „i”. Muszą zgadzać się obie rzeczy naraz.", wsk: "Kota nie trzeba pokonywać. Można go przeskoczyć, wystraszyć albo zabrać mu złość." },
+  { t: "Gorące jezioro", teren: [[0, 200, 0], [330, 690, 0]], dom: 610, zima: 1, rz: [["jezioro", 200, "goracy"], ["lod", 415], ["balwan", 515, "zly"]],
+    regula: "if (!jezioro.gorace) { jezioro.zamarznij(); }", opis: "Wykrzyknik znaczy „nie”. Czasem działa właśnie to, czego brakuje.", wsk: "Co się stanie z jeziorem, które przestanie być gorące? Nie połykaj słowa na lodzie." },
+  { t: "Ślimak", teren: [[0, 290, 0], [490, 565, 0], [565, 740, -78]], kolce: [[290, 490]], dom: 650, x: 26, rz: [["kamien", 100, "wielki"], ["zajac", 195, "szybki"], ["slimak", 262, null, { meta: 548 }]],
+    regula: "slimak.predkosc = slimak.szybki ? 150 : 12;", opis: "Znak zapytania to krótki wybór: jeśli szybki, to 150, a jeśli nie, to 12.", wsk: "Na ślimaku można usiąść. Tylko strasznie się wlecze." },
+  { t: "Smok", teren: [[0, 500, 0], [500, 690, -60]], dom: 590, rz: [["sowa", 130, "spiacy"], ["smok", 462, "zly"]],
+    regula: "while (smok.zly) { smok.ziej(); }", opis: "„while” znaczy „dopóki”. Powtarza się, aż coś się zmieni.", wsk: "Przeskakuj ogień. Śpiący smok kładzie się na brzuchu." },
+  { t: "Duchy", teren: [[0, 345, 0], [450, 700, 0]], dom: 630, ciemno: 1, rz: [["lampa", 95, "swiecacy"], ["duch", 232], ["cma", 312, "lekki"], ["duch", 530, "wielki"]],
+    regula: "for (const d of duchy) { if (d.widziSwiatlo) d.znika(); }", opis: "„for” robi to samo z każdym duchem po kolei.", wsk: "Duchy boją się światła. Rocky świeci nawet wtedy, gdy trzyma słowo w pysku." },
+  { t: "Dziurawy ser", teren: [[0, 430, -64], [430, 700, 0]], dom: 630, dy: 22, rz: [["ser", 110, "dziurawy"], ["balon", 190, "lekki", { wis: -116 }], ["mur", 290], ["krata", 430]],
+    regula: "mur.dziurawy = true;  krata.dziurawa = false;", opis: "Każda rzecz ma swoją własną wartość. Zmiana jednej nie rusza drugiej.", wsk: "Słowo można odebrać murowi z drugiej strony. A dom jest pod nogami." },
+  { t: "Księżyc", teren: [[0, 250, 0], [410, 610, 0], [610, 800, -104]], dom: 705, bezKsiezyca: 1, rz: [["ksiezyc", 330, "lekki", { wis: -50, dno: 74 }], ["zaba", 510, "skoczny"]],
+    regula: "if (!ksiezyc.lekki) { ksiezyc.spada(); }", opis: "Program zrobi dokładnie to, co napiszesz. Nawet z księżycem.", wsk: "Co trzyma księżyc na niebie?" },
+  { t: "Przycisk", teren: [[0, 680, 0]], dom: 595, rz: [["kamien", 100, "ciezki"], ["balon", 170, "lekki"], ["przycisk", 250], ["brama", 325, null, { prz: "przycisk1" }], ["przycisk", 430], ["brama", 505, null, { prz: "przycisk2" }]],
+    regula: "brama.otwarta = przycisk.wcisniety;", opis: "Jedna rzecz może zależeć od drugiej. Zmieniasz przycisk, a rusza się brama.", wsk: "Rocky waży za mało, żeby wcisnąć przycisk. A bramę można otworzyć też bez przycisku." },
+  { t: "Niewidzialny most", teren: [[0, 240, 0], [410, 840, 0]], dom: 755, rz: [["kamien", 110, "ciezki"], ["deska", 236, "niewidzialny", { maly: [178, 5] }], ["przycisk", 465], ["brama", 535, null, { prz: "przycisk" }], ["duch", 610], ["duch", 685]],
+    regula: "if (most.niewidzialny) { most.ukryj(); } else { most.pokaz(); }", opis: "„else” znaczy „w przeciwnym razie”. Most cały czas tam jest, nawet gdy go nie widać.", wsk: "Zaufaj słowu, które wisi nad przepaścią, i weź je ze sobą, gdy już przejdziesz. Duch nie zatrzyma kogoś, kogo nie widzi." },
+  { t: "Dwa jeziora", teren: [[0, 220, 0], [350, 500, 0], [640, 820, 0]], dom: 735, rz: [["balwan", 90, "lodowaty"], ["ognisko", 165, "goracy"], ["jezioro", 220, null, { woda: 1 }], ["lod", 430], ["jezioro", 500, null, { woda: 1, maly: [140, 40] }]],
+    regula: "if (rocky.lodowaty || jezioro.lodowate) { zamarznij(); }", opis: "„||” znaczy „lub”. Wystarczy, że zgadza się jedna z dwóch rzeczy.", wsk: "Potrzebujesz obu słów. Jedno mieści się w pysku, a drugie w brzuchu." },
+  { t: "Goń mnie", teren: [[0, 870, 0]], dom: 785, rz: [["kamien", 130, "zly"], ["przycisk", 320], ["brama", 400, null, { prz: "przycisk1" }], ["zaba", 500], ["przycisk", 610], ["brama", 690, null, { prz: "przycisk2" }]],
+    regula: "function gon(kogo) { idzDo(kogo.x); }", opis: "Funkcja to przepis, który ma nazwę. Możesz go dać kamieniowi, a potem żabie.", wsk: "Zły kamień pójdzie za Tobą wszędzie. Co się stanie, gdy uspokoisz go w dobrym miejscu?" },
+  { t: "Smok za przepaścią", teren: [[0, 265, 0], [405, 560, 0], [560, 750, -60]], dom: 650, rz: [["kamien", 90, "wielki"], ["sowa", 170, "spiacy"], ["deska", 240], ["smok", 522, "zly"]],
+    regula: "const plan = [\"most\", \"smok\", \"dom\"];", opis: "To jest lista. Kolejność ma znaczenie, w programie i tutaj.", wsk: "Najpierw most, potem smok. Na moście też trzeba skakać nad ogniem." },
+  { t: "Nocna zmiana", teren: [[0, 450, 0], [560, 820, 0]], dom: 735, ciemno: 1, rz: [["lampa", 80, "swiecacy"], ["duch", 190], ["kamien", 262, "ciezki"], ["przycisk", 330], ["brama", 398, null, { prz: "przycisk" }], ["deska", 446, "niewidzialny", { maly: [118, 5] }], ["duch", 645]],
+    regula: "rocky.wPysku = \"świecący\";  rocky.wPysku = \"ciężki\";", opis: "Zmienna to pudełko na jedną rzecz. Gdy włożysz nową, stara znika, chyba że masz drugie pudełko.", wsk: "Światło przyda się też za bramą. Schowaj je, zanim weźmiesz następne słowo." },
+  { t: "Dom w chmurach", teren: [[0, 520, 0], [520, 730, -195]], dom: 620, gora: 1, rz: [["kamien", 115, "wielki"], ["chmura", 205, "lekki"], ["zaba", 300, "skoczny"], ["grzyb", 435]],
+    regula: "wysokosc = skok + grzyb.odbicie;", opis: "Dwie małe rzeczy razem dają jedną dużą. Tak składa się całe programy.", wsk: "Jedno słowo nie wystarczy. Pomyśl osobno o tym, z czego skaczesz, i osobno o tym, jak skacze Rocky." },
+  { t: "Wszystko naraz", teren: [[0, 1010, 0], [1010, 1200, -78]], dom: 1100, rz: [["grzyb", 130, "wielki"], ["kamien", 210, "ciezki"], ["balon", 275, "lekki"], ["zaba", 345, "skoczny"], ["ser", 415, "dziurawy"], ["ognisko", 490, "goracy"], ["balwan", 560, "lodowaty"], ["lampa", 625, "swiecacy"], ["slimak", 700, "niewidzialny", { meta: 990 }], ["sowa", 765, "spiacy"], ["zajac", 855, "szybki"], ["kot", 960, "zly"]],
+    regula: "swiat[rzecz][slowo] = true;", opis: "Dwanaście słów i trzynaście miejsc, w które możesz je wstawić. Baw się.", wsk: "Tu nie ma jednej dobrej drogi. Sprawdź, co zrobi gorący kot." },
+];
+let nr = 0, L, KONIEC, BUDKA, domY, rzeczy, slowa, r, pyl, kule, czas, wygrana, kroki, wstrzas = 0, przej = 0, ruszyl = false, pauza = false;
+
+function nowyStan() {
+  L = POZIOMY[nr]; KONIEC = L.teren[L.teren.length - 1][1]; BUDKA = L.dom; domY = podstawa(BUDKA);
+  const ile = {}; for (const [k] of L.rz) ile[k] = (ile[k] || 0) + 1; const nry = {};
+  rzeczy = L.rz.map(([k, x, slowo, op]) => {
+    const q = K[k]; let dno = op && op.dno !== undefined ? op.dno : podstawa(x); if (k === "jezioro") dno = 40; if (k === "krata") dno = L.teren[0][2] + 5; nry[k] = (nry[k] || 0) + 1;
+    return { id: ile[k] > 1 ? k + nry[k] : k, k, rodz: q.r, x, x0: x, kotw: q.kotw === undefined ? 0.5 : q.kotw, maly: op && op.maly || q.a, duzy: op && op.maly || q.b, woda: !!(op && op.woda), prz: op && op.prz, wcis: false, otw: 0, slowo: slowo || null, dno, wis: op && op.wis !== undefined ? op.wis : dno - 78, meta: op && op.meta || 0, y: slowo === "lekki" ? (op && op.wis !== undefined ? op.wis : dno - 78) : dno, vy: 0, s: slowo === "wielki" ? 1 : 0, vs: 0, faza: Math.random() * 6, szturch: 0, zwrot: k === "slimak" ? 1 : -1, boi: false, top: k === "jezioro" ? 1 : 0, nis: 0, znik: 0, kier: 1, pusto: 0, strz: 1.2 };
+  });
+  slowa = rzeczy.filter(o => o.slowo).map(o => ({ n: o.slowo, x: 0, y: 0, nowe: true }));
+  const x = L.x || 40;
+  r = { x, y: podstawa(x), vx: 0, vy: 0, zwrot: 1, ziemia: true, kojot: 0, bufor: 0, na: null, pysk: null, brzuch: null, skala: 1, faza: 0, plask: 0, bezpX: x, oszol: 0, znika: 0, wDomu: false, wypad: 0, pchn: 0 };
+  pyl = []; kule = []; czas = 0; wygrana = 0; kroki = 0;
+}
+const rzecz = id => rzeczy.find(o => o.id === id);
+function wym(o) {
+  let w = o.maly[0] + (o.duzy[0] - o.maly[0]) * o.s, h = o.maly[1] + (o.duzy[1] - o.maly[1]) * o.s;
+  if (o.k === "lod" || o.k === "balwan") h *= 1 - o.top * 0.96; if (o.k === "smok") h *= 1 - o.nis * 0.5;
+  if (o.wcis) h *= 0.5;
+  return [Math.max(3, w), Math.max(3, h)];
+}
+const lewy = o => o.x - o.kotw * wym(o)[0], srodek = o => lewy(o) + wym(o)[0] / 2;
+const psiW = () => 12 * r.skala, psiH = () => 13 * r.skala;
+const jest = c => r.brzuch === c, swieciPies = () => jest("swiecacy") || r.pysk === "swiecacy";
+function podstawa(x) { for (const [a, b, y] of L.teren) if (x >= a && x < b) return y; return 999; }
+function przejezdna(x, o) { if (x < 6 || x > KONIEC - 6) return false; if (podstawa(x) === o.dno) return true; const d = rzecz("deska"); return !!d && podstawa(x) > o.dno && d.y > -8 && oparcie(d) && x > lewy(d) && x < lewy(d) + wym(d)[0]; }
+const oparcie = o => o.slowo !== "dziurawy" && o.k !== "duch" && o.top < 0.5;
+const zagradza = o => oparcie(o) && (K[o.k].wal === 2 || (K[o.k].wal === 1 && o.s > 0.45));
+function odbicie(o) { if (o.k === "grzyb") return o.slowo === "skoczny" ? 170 : o.s > 0.45 ? 128 : 62; if (o.slowo === "skoczny") return 120; return o.slowo === "goracy" && !jest("goracy") ? 34 : 0; }
+
+/* ---------- zabieranie i oddawanie ---------- */
+function cel() {
+  if (r.na && (r.pysk || r.na.slowo)) return r.na;
+  let naj = null, odl = 999;
+  for (const o of rzeczy) {
+    if (!r.pysk && !o.slowo) continue;
+    const [w, h] = wym(o), l = lewy(o), d = Math.max(l - r.x, r.x - l - w, 0), v = Math.max(r.y - psiH() - o.y, o.y - h - r.y, 0);
+    if (d < (K[o.k].zas || 38) && v < 72 && d + v * 0.2 < odl) { odl = d + v * 0.2; naj = o; }
+  }
+  return naj;
+}
+function wpisz(kto, rodz, s, jak) { const d = document.createElement("div"); d.textContent = `${kto}.${KODOWE[s][rodz]} = ${jak};`; $("#kod").append(d); while ($("#kod").children.length > 4) $("#kod").firstChild.remove(); }
+const DAL = { wielki: "rosnie", zly: "warczy", lekki: "leci", skoczny: "sprezyna", goracy: "syk", szybki: "smig", spiacy: "chrap", swiecacy: "blysk", dziurawy: "dziura", ciezki: "lup", lodowaty: "mroz", niewidzialny: "znika" };
+function akcjaE() {
+  if (wygrana || r.znika > 0) return;
+  const o = cel(); if (!o) { graj("nie"); r.oszol = 0.25; return; }
+  const zabrane = o.slowo, oddane = r.pysk; kroki++;
+  if (zabrane) wpisz(o.id, o.rodz, zabrane, "false");
+  if (oddane) wpisz(o.id, o.rodz, oddane, "true");
+  o.slowo = oddane; r.pysk = zabrane; o.boi = false; o.strz = 1.2; r.plask = 0.7;
+  const [w, h] = wym(o); for (let i = 0; i < 14; i++) kropka(srodek(o) + los(-w / 2, w / 2), o.y - los(0, h), oddane === "zly" || oddane === "goracy" ? "#d8386c" : "#dfe6ff");
+  graj(oddane ? "daj" : "wez"); if (oddane) graj(DAL[oddane]); if (zabrane === "wielki") graj("maleje"); if (zabrane === "zly" && o.k === "kot") graj("mruczy"); if (zabrane === "goracy" && o.k === "jezioro") graj("mroz");
+}
+function akcjaQ() {
+  if (wygrana || r.znika > 0 || (!r.pysk && !r.brzuch)) return;
+  kroki++; r.plask = 1; for (let i = 0; i < 12; i++) kropka(r.x + los(-8, 8), r.y - los(0, 14), "#dfe6ff");
+  if (r.pysk === "dziurawy") { wpisz("rocky", "m", "dziurawy", "true"); wpisz("rocky", "m", "dziurawy", "false"); r.wypad = 1.6; graj("polyka"); graj("dziura"); return; } // z dziurawego psa słowo wypada
+  const a = r.brzuch, b = r.pysk; r.brzuch = b; r.pysk = a;
+  if (a) wpisz("rocky", "m", a, "false"); if (b) wpisz("rocky", "m", b, "true");
+  graj(b ? "polyka" : "wypluwa"); if (b) graj(DAL[b]);
+}
+function kropka(x, y, c, vx = los(-45, 45), vy = los(-80, 5), t = los(0.3, 0.7), g = 160) { pyl.push({ x, y, vx, vy, c, t, g }); }
+
+/* ---------- ruch ---------- */
+const klaw = { lewo: false, prawo: false, skok: false };
+function cieploObok(o, zasieg) {
+  const [w] = wym(o), l = lewy(o);
+  if (jest("goracy") && r.znika <= 0 && Math.max(l - r.x, r.x - l - w, 0) < zasieg) return true;
+  return rzeczy.some(q => q !== o && q.slowo === "goracy" && q.k !== "jezioro" && Math.max(l - lewy(q) - wym(q)[0], lewy(q) - l - w, 0) < zasieg);
+}
+function zimnoObok(o) {
+  const [w] = wym(o), l = lewy(o);
+  if (jest("lodowaty") && r.znika <= 0 && Math.max(l - r.x, r.x - l - w, 0) < 28) return true;
+  return rzeczy.some(q => q !== o && q.slowo === "lodowaty" && q.k !== "jezioro" && Math.max(l - lewy(q) - wym(q)[0], lewy(q) - l - w, 0) < 28);
+}
+function nacisk(o) { // Rocky waży tyle co york, więc sam nie wystarczy
+  if (o.slowo === "ciezki" || (r.na === o && (jest("ciezki") || jest("wielki")))) return true;
+  const [w] = wym(o); return rzeczy.some(q => q !== o && !K[q.k].st && q.slowo !== "lekki" && q.dno === o.dno && q.y > q.dno - 7 && Math.abs(srodek(q) - srodek(o)) < w / 2 + wym(q)[0] / 2 - 4);
+}
+const wolne = (o, x) => !rzeczy.some(q => q !== o && K[q.k].wal === 2 && zagradza(q) && q.y > o.y - wym(o)[1] && x > lewy(q) && x < lewy(q) + wym(q)[0]);
+function ruchRzeczy(o, dt) {
+  const doc = o.slowo === "wielki" ? 1 : 0; o.vs += ((doc - o.s) * 190 - o.vs * 15) * dt; o.s += o.vs * dt; o.szturch = Math.max(0, o.szturch - dt);
+  const st = K[o.k].st, spi = o.slowo === "spiacy";
+  if (o.k === "lod" || o.k === "balwan" || o.k === "jezioro") { const c = o.slowo === "goracy" || cieploObok(o, o.k === "jezioro" ? 4 : 30) ? 1 : o.k !== "jezioro" ? 0 : r.na === o && jest("ciezki") ? 1 : o.woda && o.slowo !== "lodowaty" && !zimnoObok(o) ? 1 : 0; if (c && o.top < 0.4 && Math.random() < dt * 40) kropka(srodek(o) + los(-10, 10), o.y - los(0, 20), "#a9bcff", los(-10, 10), los(-50, -20), 0.6, -20); o.top += (c - o.top) * Math.min(1, dt * 5); }
+  if (o.k === "smok") o.nis += ((spi || o.boi ? 1 : 0) - o.nis) * Math.min(1, dt * 6);
+  if (o.k === "przycisk") { const n = nacisk(o); if (n !== o.wcis) graj(n ? "klik" : "nie"); o.wcis = n; }
+  // góra i dół
+  if (o.k === "brama") { const p = o.prz && rzecz(o.prz), c = o.slowo === "lekki" || (p && p.wcis) ? 1 : 0; if (c && o.otw < 0.03) graj("brama"); o.otw += Math.sign(c - o.otw) * Math.min(Math.abs(c - o.otw), dt * (c ? 3.2 : 2.2)); o.y = o.dno - o.otw * 78; }
+  else if (o.slowo === "lekki" && o.k !== "jezioro") { const c = o.wis + Math.sin(czas * 2 + o.faza) * 2; o.vy += ((c - o.y) * 16 - o.vy * 5) * dt; o.y += o.vy * dt; }
+  else if (o.y < o.dno || o.vy < 0) {
+    o.vy += G * 0.7 * dt; o.y += o.vy * dt;
+    if (o.y >= o.dno) { if (o.vy > 140) { graj("lup"); wstrzas = o.k === "ksiezyc" ? 3 : 1; const [w] = wym(o); for (let i = 0; i < 16; i++) kropka(srodek(o) + los(-w / 2, w / 2), Math.min(0, o.dno), "#8ea6ff"); } o.y = o.dno; o.vy = 0; }
+  } else if (o.slowo === "skoczny" && !st && r.na !== o) o.vy = -130;
+  if (o.slowo === "goracy" && Math.random() < dt * 14) { const [w, h] = wym(o); kropka(srodek(o) + los(-w / 2, w / 2), o.y - h * los(0.6, 1), Math.random() < 0.5 ? "#f0c48c" : o.k === "jezioro" ? "#a9bcff" : "#d8386c", los(-6, 6), los(-34, -14), los(0.5, 1), -10); }
+  if (o.slowo === "lodowaty" && Math.random() < dt * 9) { const [w, h] = wym(o); kropka(srodek(o) + los(-w / 2, w / 2), o.y - h * los(0.2, 1), "#dfe9ff", los(-8, 8), los(2, 10), 0.7, 20); }
+  if (spi && Math.random() < dt * 1.6) kropka(srodek(o), o.y - wym(o)[1] - 2, "z", los(4, 10), -13, 1.5, 0);
+  // na boki
+  const widzi = !jest("niewidzialny"), dx = r.x - srodek(o), [w, h] = wym(o), blisko = Math.abs(dx) - w / 2 - psiW() / 2, obok = widzi && r.znika <= 0 && r.y > o.y - h - 6 && r.y - psiH() < o.y;
+  if (o.k === "slimak" && !spi) {
+    o.pusto = r.na === o ? 0 : o.pusto + dt;
+    if (r.na === o) { const m = (o.meta || o.x0 + 60) - w / 2; if (o.x < m) { o.x = Math.min(m, o.x + (o.slowo === "szybki" ? 150 : 12) * dt); o.zwrot = 1; } }
+    else if (o.pusto > 1.4 && o.x > o.x0 && o.slowo !== "zly") { o.x = Math.max(o.x0, o.x - (o.slowo === "szybki" ? 150 : 40) * dt); o.zwrot = -1; }
+  } else if (o.slowo === "szybki" && !st) {
+    if (Math.abs(o.x - o.x0) > 40) o.kier = Math.sign(o.x0 - o.x); if (!przejezdna(srodek(o) + o.kier * (w / 2 + 3), o)) o.kier *= -1;
+    o.zwrot = o.kier; if (przejezdna(srodek(o) + o.kier * (w / 2 + 3), o)) o.x += o.kier * 115 * dt; if (o.y === o.dno && o.k !== "deska") o.vy = -70;
+  }
+  if (o.slowo === "zly" && o.k === "smok") {
+    o.zwrot = dx < 0 ? -1 : 1; if (widzi && Math.abs(dx) < 280 && r.znika <= 0) o.strz -= dt;
+    if (o.strz <= 0) { o.strz = 1.9; kule.push({ x: srodek(o) + o.zwrot * w * 0.5, y: o.y - Math.min(h * 0.2, 10), v: o.zwrot * 125, t: 2.6 }); graj("ogien"); }
+  } else if (o.slowo === "zly" && (o.k === "kot" || o.k === "balwan")) {
+    o.zwrot = dx < 0 ? -1 : 1;
+    if (o.k === "kot" && (jest("wielki") || jest("zly") || jest("goracy")) && Math.abs(dx) < 95 && !o.boi) { o.boi = true; graj("miau"); }
+    if (o.boi) { const k = dx < 0 ? 1 : -1; if (Math.abs(dx) < 130 && przejezdna(srodek(o) + k * (w / 2 + 4), o)) o.x += k * 150 * dt; }
+    else if (o.top < 0.5 && blisko < 13 && r.y > o.y - h - 16 && obok && o.szturch <= 0) uderz(o, 210);
+  } else if (o.slowo === "zly") {
+    o.zwrot = Math.sign(dx) || 1;
+    if (blisko > 3 && !st && o.y > o.dno - 9) { if (widzi && Math.abs(dx) < 260 && przejezdna(srodek(o) + o.zwrot * (w / 2 + 2), o) && wolne(o, srodek(o) + o.zwrot * (w / 2 + 2))) { o.x += o.zwrot * 62 * dt; if (o.y === o.dno) o.vy = -75; } }
+    else if (blisko <= 3 && obok && o.szturch <= 0 && r.na !== o) uderz(o, 110);
+  }
+  if (o.k === "smok") { const b = jest("zly") && Math.abs(dx) < 120; if (b && !o.boi) graj("miau"); o.boi = b; }
+  if (o.k === "duch") {
+    const sw = spi || ["swiecacy", "dziurawy"].includes(o.slowo) || (swieciPies() && Math.abs(dx) < 95) || rzeczy.some(q => q.slowo === "swiecacy" && Math.abs(srodek(q) - srodek(o)) < 95);
+    if (sw && !o.boi && o.slowo !== "swiecacy") graj("uu"); o.boi = sw; o.znik += ((sw ? 1 : 0) - o.znik) * Math.min(1, dt * 6); if (o.slowo !== "zly") o.zwrot = dx < 0 ? -1 : 1;
+    if (!sw && blisko < 8 && obok && o.szturch <= 0) { uderz(o, 230); graj("uu"); if (!jest("ciezki")) { r.pchn = 0.4; o.szturch = 0.1; } }
+  }
+}
+function krok(dt) {
+  czas += dt; wstrzas = Math.max(0, wstrzas - dt * 5); przej = Math.max(0, przej - dt * 1.8); r.wypad = Math.max(0, r.wypad - dt);
+  for (const q of pyl) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += q.g * dt; q.t -= dt; } pyl = pyl.filter(q => q.t > 0);
+  for (const o of rzeczy) { const px = o.x; ruchRzeczy(o, dt); if (r.na === o) r.x += o.x - px; }
+  for (const q of kule) { q.x += q.v * dt; q.t -= dt; if (Math.random() < dt * 30) kropka(q.x, q.y, "#d8386c", -q.v * 0.2, los(-15, 15), 0.3, 0); if (r.znika <= 0 && !wygrana && Math.abs(q.x - r.x) < psiW() / 2 + 3 && q.y > r.y - psiH() && q.y < r.y + 3) { q.t = 0; if (!jest("goracy")) uderz({ x: q.x, k: "ogien" }, 130); } }
+  kule = kule.filter(q => q.t > 0);
+
+  // pies
+  const duzy = jest("wielki") && !wygrana ? 2.2 : 1; r.skala += (duzy - r.skala) * Math.min(1, dt * 11);
+  r.plask = Math.max(0, r.plask - dt * 5); r.oszol = Math.max(0, r.oszol - dt); r.bufor -= dt; r.kojot -= dt; r.pchn -= dt;
+  if (r.znika > 0) { r.znika -= dt; if (r.znika <= 0) { r.x = r.bezpX; r.y = podstawa(r.bezpX) - 40; r.vx = r.vy = 0; graj("hop"); } return; }
+  if (jest("goracy") && Math.random() < dt * 12) kropka(r.x + los(-6, 6), r.y - psiH(), "#f0c48c", los(-6, 6), -28, 0.6, -10);
+  if (jest("lodowaty") && Math.random() < dt * 12) kropka(r.x + los(-7, 7), r.y - los(0, psiH()), "#dfe9ff", los(-6, 6), 6, 0.6, 20);
+  if (jest("spiacy") && Math.random() < dt * 1.8) kropka(r.x, r.y - psiH(), "z", 8, -13, 1.5, 0);
+  const doDomu = BUDKA + 9 - r.x; if (wygrana && Math.abs(doDomu) < 4) r.wDomu = true;
+  const kier = wygrana ? (r.wDomu ? 0 : Math.sign(doDomu)) : r.pchn > 0 ? 0 : (klaw.prawo ? 1 : 0) - (klaw.lewo ? 1 : 0), pred = 92 * (jest("zly") ? 1.5 : jest("szybki") ? 1.9 : jest("spiacy") ? 0.4 : jest("ciezki") ? 0.7 : 1), cv = kier * pred;
+  if (kier) r.zwrot = kier;
+  r.vx += Math.sign(cv - r.vx) * Math.min(Math.abs(cv - r.vx), (jest("lodowaty") ? 170 : r.ziemia ? 950 : 620) * dt); r.faza += Math.abs(r.vx) * dt;
+  const g = jest("lekki") ? 270 : G, wys = jest("lekki") ? 100 : jest("wielki") ? 94 : jest("skoczny") ? 120 : jest("spiacy") || jest("ciezki") ? 20 : 42;
+  if (r.bufor > 0 && r.kojot > 0 && !wygrana) { r.vy = -Math.sqrt(2 * g * wys); r.bufor = r.kojot = 0; r.ziemia = false; r.na = null; graj(jest("skoczny") ? "sprezyna" : "skok"); for (let i = 0; i < 5; i++) kropka(r.x + los(-5, 5), r.y, "#8ea6ff", los(-30, 30), los(-20, 0)); }
+  else if (jest("skoczny") && r.ziemia && !wygrana) { r.vy = -135; r.ziemia = false; r.na = null; r.kojot = 0.3; r.plask = 0.5; }
+  if (r.na && !oparcie(r.na)) r.na = null;
+  const wyrzut = o => { r.vy = -Math.sqrt(2 * G * odbicie(o)) * (jest("lekki") ? 0.6 : 1); r.na = null; r.ziemia = false; o.vs -= o.s > 0.2 || o.slowo === "wielki" ? 5 : 1; r.plask = 1; graj(o.slowo === "goracy" ? "syk" : "sprezyna"); };
+  const byl = r.y;
+  if (r.na && odbicie(r.na)) wyrzut(r.na);
+  if (r.na) { const [w, h] = wym(r.na), l = lewy(r.na), n = (K[r.na.k].ins || 0) * w; if (r.x + psiW() / 2 < l + n || r.x - psiW() / 2 > l + w - n) r.na = null; else { r.y = r.na.y - h; r.vy = 0; } }
+  if (!r.na) { r.vy = Math.min(430, r.vy + g * dt); r.y += r.vy * dt; }
+
+  // ściany: teren i rzeczy, które zagradzają drogę
+  let nx = r.x + r.vx * dt; const pw = psiW() / 2;
+  for (const o of rzeczy) if (o !== r.na && zagradza(o)) { const [w, h] = wym(o), l = lewy(o) + 3, p = lewy(o) + w - 3; if (h > 12 && nx + pw > l && nx - pw < p && r.y > o.y - h + 7 && r.y - psiH() < o.y) { nx = nx < (l + p) / 2 ? l - pw : p + pw; r.vx = 0; } }
+  for (const [a, b, y] of L.teren) if (r.y > y + 3 && nx + pw > a && nx - pw < b) { nx = r.x < (a + b) / 2 ? a - pw : b + pw; r.vx = 0; }
+  r.x = Math.max(pw, Math.min(KONIEC - pw, nx));
+
+  // lądowanie
+  const bylaZiemia = r.ziemia, vy = r.vy; let na = null; r.ziemia = !!r.na;
+  if (!r.na && r.vy >= 0) {
+    const lp = r.x - pw + 1, pp = r.x + pw - 1; let ziem = 999; for (const p of [lp, r.x, pp]) { const y = podstawa(p); if (y >= byl - 4) ziem = Math.min(ziem, y); }
+    for (const o of rzeczy) {
+      if (!oparcie(o)) continue; const [w, h] = wym(o), n = (K[o.k].ins || 0) * w, l = lewy(o) + n, top = o.y - h, d = o.k === "deska" || o.k === "przycisk";
+      if (pp > l && lp < l + w - 2 * n && byl <= top + (d ? 9 : 3) && r.y >= top - (d && bylaZiemia ? 1 : 0) && top <= ziem && !(o.k === "grzyb" && o.s < 0.45 && bylaZiemia)) { ziem = top; na = o; }
+    }
+    if (r.y >= ziem || na) {
+      r.y = ziem;
+      if (na && odbicie(na)) wyrzut(na);
+      else { r.vy = 0; r.ziemia = true; r.na = na; if (!bylaZiemia && vy > 140) { r.plask = Math.min(1, vy / 300); graj(jest("wielki") || jest("ciezki") ? "lup" : "tup"); if (jest("wielki") || jest("ciezki")) wstrzas = 0.8; for (let i = 0; i < 6; i++) kropka(r.x + los(-6, 6), r.y, "#8ea6ff", los(-40, 40), los(-30, 0)); } }
+    }
+  }
+  if (r.ziemia) { r.kojot = Math.max(r.kojot, 0.09); if (!r.na && podstawa(r.x - 20) === r.y && podstawa(r.x + 20) === r.y) r.bezpX = r.x; }
+  const kolec = r.y > 7 && (L.kolce || []).some(([a, b]) => r.x > a && r.x < b), woda = r.y > 9 && rzeczy.some(o => o.k === "jezioro" && r.x > lewy(o) && r.x < lewy(o) + wym(o)[0]);
+  if (r.y > 130 || kolec || woda) { for (let i = 0; i < 16; i++) kropka(r.x + los(-6, 6), Math.min(r.y, 4), woda ? "#a9bcff" : "#d8386c", los(-50, 50), los(-120, -30)); r.znika = 0.6; graj(woda ? "plusk" : "spada"); r.x = r.bezpX; r.y = podstawa(r.bezpX); r.na = null; }
+  if (!wygrana && r.ziemia && !r.na && r.y === domY && r.x > BUDKA - 22 && r.x < BUDKA + 60) { wygrana = 0.001; graj("wygrana"); }
+  if (wygrana) { const p = wygrana; wygrana += dt; if (Math.floor(p * 9) !== Math.floor(wygrana * 9) && wygrana < 1.6) for (let i = 0; i < 8; i++) kropka(BUDKA + los(-34, 40), domY - los(10, 60), ["#f0c48c", "#ffffff", "#d8386c", "#8ea6ff"][i % 4], los(-60, 60), los(-90, -20), los(0.6, 1.2)); if (p < 1.5 && wygrana >= 1.5) pokazKoniec(); }
+}
+function uderz(o, sila) { const k = Math.sign(r.x - (o.k === "ogien" ? o.x : srodek(o))) || -1; o.szturch = 0.7; if (jest("ciezki")) { graj("lup"); r.plask = 0.5; return; } r.vx = k * sila; r.vy = -150; r.ziemia = false; r.na = null; r.kojot = 0; r.plask = 1; wstrzas = 0.8; graj(o.k === "kot" || o.k === "ogien" ? "syk" : "lup"); for (let i = 0; i < 9; i++) kropka(r.x - k * 6, r.y - 7, "#d8386c"); }
+
+/* ---------- dźwięk ---------- */
+let audio = null, glosno = true;
+function ton(typ, f1, f2, t, gl = 0.12, op = 0) { const o = audio.createOscillator(), v = audio.createGain(), a = audio.currentTime + op; o.type = typ; o.frequency.setValueAtTime(f1, a); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), a + t); v.gain.setValueAtTime(0.0001, a); v.gain.exponentialRampToValueAtTime(gl, a + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, a + t); o.connect(v).connect(audio.destination); o.start(a); o.stop(a + t + 0.02); }
+function szum(t, f, gl = 0.12) { const n = audio.sampleRate * t | 0, b = audio.createBuffer(1, n, audio.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n); const z = audio.createBufferSource(), p = audio.createBiquadFilter(), v = audio.createGain(); z.buffer = b; p.type = "lowpass"; p.frequency.value = f; v.gain.value = gl; z.connect(p).connect(v).connect(audio.destination); z.start(); }
+const DZWIEKI = {
+  skok: () => ton("square", 210, 430, 0.13, 0.05), tup: () => szum(0.07, 500, 0.12), lup: () => { szum(0.25, 260, 0.4); ton("sine", 95, 38, 0.25, 0.3); },
+  wez: () => { ton("triangle", 420, 840, 0.09); ton("triangle", 840, 1100, 0.09, 0.1, 0.07); }, daj: () => { ton("triangle", 760, 500, 0.08); ton("triangle", 500, 660, 0.12, 0.12, 0.07); }, nie: () => ton("square", 150, 110, 0.12, 0.05),
+  rosnie: () => ton("sawtooth", 260, 55, 0.5, 0.1), maleje: () => ton("sawtooth", 90, 720, 0.38, 0.08), leci: () => ton("sine", 300, 980, 0.6, 0.12),
+  warczy: () => { for (let i = 0; i < 5; i++) ton("sawtooth", 95 + (i % 2) * 18, 70, 0.09, 0.12, i * 0.07); }, syk: () => szum(0.3, 6500, 0.22), mruczy: () => { for (let i = 0; i < 9; i++) ton("triangle", 62, 48, 0.07, 0.2, i * 0.09); }, miau: () => { ton("sawtooth", 520, 900, 0.14, 0.06); ton("sawtooth", 900, 420, 0.3, 0.06, 0.13); },
+  polyka: () => { ton("sine", 480, 130, 0.16, 0.22); ton("sine", 170, 330, 0.12, 0.16, 0.16); }, wypluwa: () => { ton("sine", 150, 560, 0.12, 0.2); szum(0.08, 2500, 0.1); }, sprezyna: () => ton("sine", 170, 620, 0.32, 0.2), spada: () => ton("triangle", 640, 90, 0.45, 0.1), hop: () => ton("square", 260, 390, 0.1, 0.04),
+  klik: () => ton("square", 300, 190, 0.07, 0.07), brama: () => { szum(0.4, 700, 0.14); ton("sawtooth", 70, 130, 0.4, 0.06); }, znika: () => ton("sine", 900, 260, 0.45, 0.1),
+  smig: () => ton("sawtooth", 300, 1500, 0.22, 0.05), chrap: () => { ton("sawtooth", 90, 60, 0.4, 0.07); ton("sine", 500, 240, 0.4, 0.06, 0.42); }, blysk: () => [880, 1320, 1760].forEach((f, i) => ton("sine", f, f, 0.3, 0.07, i * 0.06)), dziura: () => { ton("sine", 700, 120, 0.09, 0.2); ton("sine", 500, 90, 0.09, 0.2, 0.09); },
+  mroz: () => [1400, 1900, 1650, 2300].forEach((f, i) => ton("triangle", f, f * 0.96, 0.18, 0.07, i * 0.07)), ogien: () => { szum(0.35, 900, 0.25); ton("sawtooth", 140, 60, 0.3, 0.06); }, uu: () => ton("sine", 330, 210, 0.55, 0.09), plusk: () => { szum(0.3, 1400, 0.25); ton("sine", 400, 90, 0.3, 0.12); },
+  wygrana: () => [523, 659, 784, 1047, 1319].forEach((f, i) => ton("triangle", f, f, 0.32, 0.14, i * 0.1)),
+};
+function graj(n) { if (glosno && audio && audio.state === "running") DZWIEKI[n](); }
+function obudzDzwiek() { try { audio = audio || new AudioContext(); if (audio.state !== "running") audio.resume(); } catch {} }
+
+/* ---------- obraz ---------- mały ekran w pikselach, rozciągnięty na całość */
+const plotno = $("canvas"), g = plotno.getContext("2d", { alpha: false });
+let zyB = 0, kamY = 0, VW = 320, VH = 180, SK = 4, kam = 0, zy = 140, tlo = null;
+const hasz = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+function rozmiar() {
+  const b = $("#gra"), w = b.clientWidth, h = b.clientHeight; SK = Math.min(h / 178, w / 178); if (w / SK > 420) SK = w / 420;
+  VW = Math.ceil(w / SK); VH = Math.ceil(h / SK); plotno.width = VW; plotno.height = VH; zy = Math.round(VH - Math.max(34, VH * 0.24)) + (L.dy || 0); zyB = zy; kam = celKam(); namalujTlo();
+}
+function namalujTlo() {
+  tlo = document.createElement("canvas"); tlo.width = VW; tlo.height = VH; const t = tlo.getContext("2d"), P = ["#060b24", "#0a1338", "#0f1d52", "#152b78", "#1b3aa3", "#2549c4"], B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < VH; y++) for (let x = 0; x < VW; x++) { const v = Math.min(0.999, Math.max(0, y / zy)) ** 1.35 * (P.length - 1), i = Math.floor(v); t.fillStyle = P[Math.min(P.length - 1, i + (v - i > (B[(y % 4) * 4 + x % 4] + 0.5) / 16 ? 1 : 0))]; t.fillRect(x, y, 1, 1); }
+  for (let i = 0; i < VW * VH / 700; i++) { const y = hasz(i + 0.5) ** 1.6 * zy * 0.75; t.fillStyle = i % 5 ? "#6f86d6" : "#ffffff"; t.fillRect(hasz(i) * VW | 0, y | 0, 1, 1); }
+  if (L.bezKsiezyca) return;
+  const mx = VW * 0.72 | 0, my = zy * 0.3 | 0, mr = 19; for (let y = -mr; y <= mr; y++) { const s = Math.round(Math.sqrt(mr * mr - y * y)); t.fillStyle = "#dfe6ff"; t.fillRect(mx - s, my + y, s * 2, 1); } t.fillStyle = "#b7c4f2"; [[-8, -6, 6, 4], [4, 3, 8, 5], [-3, 9, 5, 3], [7, -9, 4, 3], [-13, 3, 3, 3]].forEach(([a, b, c, d]) => t.fillRect(mx + a, my + b, c, d));
+}
+const celKam = () => Math.max(0, Math.min(KONIEC - VW, (r ? r.x + r.zwrot * 14 : 0) - VW / 2));
+const R = (x, y, w, h, c) => { const a = Math.round(x - KX), b = Math.round(y + ZY); g.fillStyle = c; g.fillRect(a, b, Math.max(1, Math.round(x + w - KX) - a), Math.max(1, Math.round(y + h + ZY) - b)); };
+let KX = 0, ZY = 0;
+function wzor(W, x, y, B, odbij, sx, sy) { const n = W[0].length; W.forEach((q, j) => { for (let i = 0; i < n; i++) { const z = q[odbij ? n - 1 - i : i]; if (B[z]) R(x + i * sx, y + j * sy, sx, sy, B[z]); } }); }
+function elipsa(cx, cy, rx, ry, c, od = -1, doo = 1) { for (let y = Math.ceil(ry * od); y < ry * doo; y++) { const s = rx * Math.sqrt(Math.max(0, 1 - (y / ry) ** 2)); if (s >= 0.5) R(cx - s, cy + y, s * 2, 1, c); } }
+
+const TULOW = ["..........t...t..", "..........tt.tt..", "..........tttttt.", ".........atttktt.", ".........atttlllk", "..aa....aattlllll", "..aaaaaaaaarrrll.", "..aaaaaaaaaattl..", "..adaadaadaatt...", "..adadadadadtt...", "..tdadadadadtt..."];
+const NOGI = { stoi: ["..t.t....t.t.....", "..t.t....t.t....."], bieg1: [".t...t..t...t....", "t.....tt.....t..."], bieg2: ["...tt.....tt.....", "...tt.....tt....."] };
+const OGON = [[[1, 2], [1, 3], [1, 4]], [[0, 3], [0, 4], [1, 4]]];
+const BARWY = { a: "#8d99b8", d: "#626e92", t: "#c8823f", l: "#f0c48c", k: "#060b24", r: "#d8386c" };
+const KOT = ["..w.....w.......", "..ww...ww.......", "..wwwwwww.....w.", "..wowwwow.....ww", "..wwwpwww......w", "...wwwww.......w", "...wwwwwwww...ww", "..wwwwwwwwwwwww.", "..wsswwwwwwwww..", "..wwwwwwwwsswww.", "..ww.ww..wwww..."];
+
+function oczy(o, w, h, y) { // złość widać po twarzy
+  const c = srodek(o) + o.zwrot * w * 0.12, s = Math.max(1, w / 22), d = Math.max(3, w * 0.17);
+  for (const k of [-1, 1]) { R(c + k * d - s, y, s * 2, s * 2, "#ffffff"); R(c + k * d - s + (o.zwrot > 0 ? s : 0), y + s * 0.6, s, s, "#060b24"); R(c + k * d - s * 1.3, y - s, s * 1.4, s, "#060b24"); R(c + k * d - (k > 0 ? s * 1.3 : 0), y - s * 0.2, s * 1.3, s * 0.7, "#060b24"); }
+}
+function rysujRzecz(o, wybrana) {
+  const [w, h] = wym(o), l = lewy(o), c = srodek(o), zla = o.slowo === "zly", dr = zla && !spokojnie.matches ? Math.sin(czas * 45) * 0.6 : 0;
+  if (o.y < o.dno - 4 && podstawa(c) < 900) R(c - w * 0.35, podstawa(c), w * 0.7, 1, "#0a1338");
+  if (o.k === "grzyb") {
+    const ch = h * 0.62, tw = Math.max(3, w * 0.3); R(c - tw / 2 + dr, o.y - h * 0.5, tw, h * 0.5, "#dfe6ff"); R(c + tw * 0.18 + dr, o.y - h * 0.5, tw * 0.32, h * 0.5, "#a9b7e8");
+    elipsa(c + dr, o.y - h + ch, w / 2, ch, zla ? "#7a1535" : "#a3264d", -1, 0); elipsa(c + dr - w * 0.06, o.y - h + ch * 0.94, w * 0.36, ch * 0.8, zla ? "#a3264d" : "#c93a68", -1, -0.35); R(c - w * 0.44 + dr, o.y - h + ch - 1, w * 0.88, Math.max(1, h * 0.04), "#5c0f28");
+    [[-0.27, 0.62, 0.09], [0.04, 0.32, 0.11], [0.28, 0.68, 0.08]].forEach(([a, b, s]) => elipsa(c + a * w + dr, o.y - h + b * ch, Math.max(1, s * w), Math.max(1, s * w * 0.75), "#ffe3ec"));
+    if (zla) oczy(o, w, h, o.y - h * 0.42);
+  } else if (o.k === "chmura") {
+    const A = zla ? "#5a678f" : o.slowo === "lekki" ? "#ffffff" : "#b3bfe3", D = zla ? "#3c4770" : o.slowo === "lekki" ? "#c5d1fa" : "#8996c4", y = o.y - h;
+    const pl = (dx, dy, kol) => { elipsa(c - w * 0.27 + dx, y + h * 0.66 + dy, w * 0.22, h * 0.33, kol); elipsa(c - w * 0.02 + dx, y + h * 0.46 + dy, w * 0.27, h * 0.46, kol); elipsa(c + w * 0.27 + dx, y + h * 0.62 + dy, w * 0.23, h * 0.36, kol); R(c - w * 0.3 + dx, y + h * 0.62 + dy, w * 0.6, h * 0.36, kol); };
+    pl(dr, 0, D); g.save(); g.beginPath(); g.rect(0, 0, VW, Math.round(o.y - h * 0.24 + ZY)); g.clip(); pl(dr, 0, A); g.restore();
+    if (zla) oczy(o, w, h, y + h * 0.42); else { const q = Math.max(1, w / 30); R(c - w * 0.1, y + h * 0.5, q, q, "#3c4770"); R(c + w * 0.1, y + h * 0.5, q, q, "#3c4770"); if (o.slowo !== "lekki") R(c - w * 0.04, y + h * 0.72, w * 0.08, q, "#3c4770"); }
+  } else if (o.k === "deska") {
+    R(l + dr, o.y - h, w, h, "#7b4a24"); R(l + dr, o.y - h, w, Math.max(1, h * 0.35), "#c8823f"); for (let x = 8; x < w - 3; x += 14) R(l + x + dr, o.y - h * 0.5, 5, 1, "#5a3315"); R(l + 1 + dr, o.y - h + 1, 1, 1, "#f0c48c"); R(l + w - 2 + dr, o.y - h + 1, 1, 1, "#f0c48c");
+    if (zla) oczy(o, Math.max(w, 24), h, o.y - h - 3);
+  } else if (o.k === "jezioro") { /* rysowane wcześniej */ }
+  else if (RYS[o.k]) RYS[o.k](o, w, h, l, c, dr, zla);
+  else {
+    const sx = w / 16, sy = h / 11 * (o.boi ? 0.7 : 1 + (spokojnie.matches ? 0 : Math.sin(czas * 3) * 0.03)); wzor(KOT, l + dr, o.y - 11 * sy, { w: zla ? "#c5cde2" : "#ffffff", s: "#8996c4", o: zla ? "#d8386c" : "#1b3aa3", p: "#d8386c" }, o.zwrot > 0, sx, sy);
+    if (zla && !o.boi) { const m = o.zwrot > 0 ? 9 : 3; R(l + m * sx + dr, o.y - 9 * sy, sx * 1.5, sy * 0.6, "#060b24"); R(l + (m + 3.4) * sx + dr, o.y - 9 * sy, sx * 1.5, sy * 0.6, "#060b24"); }
+  }
+  if (wybrana && o.k !== "krata" && o.k !== "jezioro") { const x1 = l - 3, x2 = l + w + 2, y1 = o.y - h - 3, y2 = o.y + (o.k === "deska" ? 2 : -1), d = 4; [[x1, y1, 1, 1], [x2, y1, -1, 1], [x1, y2, 1, -1], [x2, y2, -1, -1]].forEach(([x, y, a, b]) => { R(a > 0 ? x : x - d + 1, y, d, 1, "#ffffff"); R(x, b > 0 ? y : y - d + 1, 1, d, "#ffffff"); }); }
+}
+function sosna(x, baza, h, c) { for (let i = 0; i < h; i++) { const s = (i % 7) * 0.55 + i * 0.17; R(x - s, baza - h + i, s * 2 + 1, 1, c); } R(x - 1, baza - 1, 3, 5, c); }
+function warstwa(par, baza, amp, c, drzewa, kD) {
+  const kx = KX; KX = Math.round(kam * par);
+  for (let x = 0; x < VW; x += 2) { const w = x + KX, y = baza + Math.round((Math.sin(w * 0.019 + par * 9) + Math.sin(w * 0.043 + par * 4) * 0.45) * amp); g.fillStyle = c; g.fillRect(x, y + ZY, 2, VH); }
+  if (drzewa) for (let i = Math.floor(KX / drzewa) - 1; i * drzewa < KX + VW + 40; i++) { const x = i * drzewa + hasz(i + par * 50) * drzewa * 0.8, y = baza + Math.round((Math.sin(x * 0.019 + par * 9) + Math.sin(x * 0.043 + par * 4) * 0.45) * amp); sosna(x, y + 3, 16 + hasz(i * 3 + par) * 22 + par * 30, kD); }
+  KX = kx;
+}
+const ZABA = ["...oo....oo.....", "..gkog..gkog....", "..gggggggggg....", ".gggggggggggg...", ".gkkkkkkkkkgg...", ".ggggggggggggg..", "..llllllllgggg..", "..llllllllgdggg.", ".gglllllggddggg.", "ggg.gg..ggdddgg.", "ggg.ggg.gggggggg"];
+const ZAJAC = ["..ww.ww.......", "..wp.wp.......", "..wp.wp.......", "..wwwww.......", ".wwwwwww......", ".wkwwwww......", "pwwwwwww......", ".wwwwwww......", "..wwwwwwwwww..", "..wwwwwwwwwww.", "..wwwwwswwwwww", "..wwwwwswwwwww", "..wwwwwwsswww.", ".www....wwww.."];
+const SOWA = ["..b........b..", "..bb......bb..", "..bbbbbbbbbb..", ".bbllbbbbllbb.", ".blkklbblkklb.", ".blkklbblkklb.", ".bbllbttbllbb.", ".bbbbbttbbbbb.", ".dbllllllllbd.", ".dblbllbllbbd.", ".dbllllllllbd.", ".dbllbllbllbd.", ".ddblllllbbdd.", "..ddbbbbbbdd..", "...dbbbbbbd...", "...tt....tt..."];
+const SMOK = ["....t..t................", "...rrrrrr.........v.....", "..rrrrrrrr......vvv.....", ".rrwkrrrrr.....vvvv.....", "rrrrrrrrrr....vvvvvv....", "rnrrrrrrrr...vvvvvvv....", "rrrrrrrrrr..vvvvvvvv....", ".wrw..rrrrr.vvvvvvv.....", "......rrrrrrvvvvvrr.....", ".....lrrrrrrrvvvrrrr....", ".....llrrrrrrrrrrrrrr...", ".....lllrrrrrrrrrrrrrr..", ".....lllrrrrrrrrrrrrrrr.", "......lllrrrrrrrrrrrrrrr", "......llllrrrrrrrrr.rrrr", ".......lllrrrrrrrrr..rrr", ".......rrr.....rrrr...rr", ".......rrr.....rrrr....r", ".......rrrr....rrrrr....", ".......tttt....ttttt...."];
+const RYS = {
+  przycisk(o, w, h, l) { R(l, o.y - 2, w, 2, "#5468b4"); R(l + 3, o.y - h, w - 6, h - 2 > 0 ? h - 2 : 1, o.wcis ? "#f0c48c" : "#d8386c"); if (!o.wcis) R(l + 3, o.y - h, w - 6, 1, "#e58aa6"); },
+  brama(o, w, h, l) { R(l, o.y - h, w, 3, "#a9bcff"); for (let y = 14; y < h - 4; y += 20) R(l, o.y - h + y, w, 2, "#5468b4"); for (let i = 0; i < 4; i++) { const x = l + 1 + i * (w - 4) / 3; R(x, o.y - h, 2, h - 3, "#7f93dc"); R(x, o.y - 3, 1, 3, "#7f93dc"); } },
+  kamien(o, w, h, l, c, dr, zla) { elipsa(c + dr, o.y, w / 2, h, "#3a4c8c", -1, 0); elipsa(c + dr - w * 0.07, o.y - h * 0.08, w * 0.38, h * 0.88, "#5468b4", -1, -0.05); elipsa(c + dr - w * 0.12, o.y - h * 0.4, w * 0.2, h * 0.48, "#7f93dc", -1, -0.1); R(l + 2, o.y - 1, w - 4, 1, "#263568"); if (zla) oczy(o, w, h, o.y - h * 0.5); },
+  zaba(o, w, h, l, c, dr, zla) { const u = o.slowo === "skoczny" ? 1 + Math.max(-0.2, Math.min(0.2, -o.vy / 600)) : 1; wzor(ZABA, l + dr, o.y - h * u, { g: "#6f97ff", d: "#3f64d8", l: "#cddaff", k: "#060b24", o: zla ? "#d8386c" : "#ffffff" }, o.zwrot > 0, w / 16, h * u / 11); },
+  zajac(o, w, h, l, c, dr, zla) { wzor(ZAJAC, l + dr, o.y - h, { w: "#e8edff", p: "#d8386c", s: "#8996c4", k: zla ? "#d8386c" : "#060b24" }, o.zwrot > 0, w / 14, h / 14); if (o.slowo === "szybki") for (let i = 0; i < 3; i++) R(c - o.zwrot * (w * 0.7 + i * 4) - 4, o.y - h * (0.25 + i * 0.22), 8 - i * 2, 1, "#8ea6ff"); },
+  sowa(o, w, h, l, c, dr, zla) { const spi = o.slowo === "spiacy" || czas % 4 < 0.12; wzor(SOWA, l + dr, o.y - h, { b: "#a8703c", d: "#7b4a24", l: spi ? "#c8925c" : "#f0c48c", k: spi ? "#7b4a24" : zla ? "#d8386c" : "#060b24", t: "#f0c48c" }, false, w / 14, h / 16); },
+  smok(o, w, h, l, c, dr, zla) { const spi = o.slowo === "spiacy", zar = zla && o.strz < 0.45; wzor(SMOK, l + (zla ? dr * 0.5 : 0), o.y - h, { r: "#a3264d", v: "#5c0f28", l: "#e58aa6", t: "#f0c48c", w: spi ? "#7a1535" : "#ffffff", k: spi ? "#7a1535" : "#060b24", n: "#5c0f28" }, o.zwrot > 0, w / 24, h / 20); if (zar) { const x = c + o.zwrot * w * 0.5; elipsa(x, o.y - h * 0.65, 4, 4, "#f0c48c"); elipsa(x, o.y - h * 0.65, 2, 2, "#ffffff"); } },
+  slimak(o, w, h, l, c, dr) {
+    const z = o.zwrot > 0 ? 1 : -1, p = Math.sin(czas * (o.slowo === "szybki" ? 30 : 4)) * w * 0.02, gx = c + z * w * 0.4; R(l + w * 0.06 - p, o.y - h * 0.24, w * 0.88 + p * 2, h * 0.24, "#cddaff"); R(l + w * 0.06 - p, o.y - 1, w * 0.88 + p * 2, 1, "#8996c4"); R(gx - w * 0.07, o.y - h * 0.55, w * 0.14, h * 0.5, "#cddaff");
+    R(gx - w * 0.06, o.y - h * 0.85, Math.max(1, w * 0.03), h * 0.32, "#cddaff"); R(gx + w * 0.04, o.y - h * 0.85, Math.max(1, w * 0.03), h * 0.32, "#cddaff"); R(gx - w * 0.07, o.y - h * 0.9, Math.max(1, w * 0.06), Math.max(1, h * 0.1), "#060b24"); R(gx + w * 0.03, o.y - h * 0.9, Math.max(1, w * 0.06), Math.max(1, h * 0.1), "#060b24");
+    const mx = c - z * w * 0.08, my = o.y - h * 0.56, q = h * 0.44; elipsa(mx + dr, my, w * 0.32, q, "#a3264d"); elipsa(mx + dr, my, w * 0.22, q * 0.7, "#c93a68"); elipsa(mx + dr, my, w * 0.13, q * 0.42, "#7a1535"); elipsa(mx + dr, my, w * 0.06, q * 0.2, "#e58aa6");
+    if (o.slowo === "szybki") for (let i = 0; i < 4; i++) R(c - z * (w * 0.6 + i * 6) - 6, o.y - h * (0.15 + i * 0.2), 12, 1, "#8ea6ff");
+  },
+  balwan(o, w, h, l, c, dr, zla) {
+    if (o.top > 0.7) { R(l - 4, o.y - 2, w + 8, 2, "#8ea6ff"); R(l, o.y - 2, w, 1, "#dfe6ff"); return; }
+    elipsa(c, o.y - h * 0.27, w / 2, h * 0.27, "#dfe6ff"); elipsa(c + w * 0.14, o.y - h * 0.2, w * 0.32, h * 0.18, "#b7c4f2"); elipsa(c, o.y - h * 0.26, w * 0.4, h * 0.24, "#eef2ff"); elipsa(c, o.y - h * 0.62, w * 0.36, h * 0.2, "#eef2ff"); R(c - w * 0.3, o.y - h * 0.5, w * 0.6, h * 0.07, "#a3264d"); R(c + w * 0.12, o.y - h * 0.5, w * 0.14, h * 0.2, "#a3264d");
+    R(c - w * 0.36, o.y - h * 0.82, w * 0.72, h * 0.05, "#060b24"); R(c - w * 0.24, o.y - h, w * 0.48, h * 0.2, "#060b24"); R(c - w * 0.24, o.y - h * 0.86, w * 0.48, h * 0.05, "#a3264d"); R(o.zwrot < 0 ? c - w * 0.36 : c + w * 0.06, o.y - h * 0.62, w * 0.3, h * 0.05, "#c8823f");
+    if (zla) oczy(o, w, h, o.y - h * 0.72); else { R(c - w * 0.16, o.y - h * 0.72, Math.max(1, w * 0.08), Math.max(1, h * 0.05), "#060b24"); R(c + w * 0.1, o.y - h * 0.72, Math.max(1, w * 0.08), Math.max(1, h * 0.05), "#060b24"); }
+  },
+  lod(o, w, h, l) { if (o.top > 0.8) { R(l - 6, o.y - 2, w + 12, 2, "#5f86f5"); return; } g.globalAlpha = 0.82; R(l, o.y - h, w, h, "#7ea3ff"); g.globalAlpha = 1; R(l, o.y - h, 3, h, "#dfe9ff"); R(l, o.y - h, w, 2, "#ffffff"); R(l + w - 2, o.y - h, 2, h, "#4a70e0"); for (let y = 10; y < h - 8; y += 23) { R(l + 6, o.y - h + y, 2, 9, "#c9d8ff"); R(l + 8, o.y - h + y + 3, 2, 9, "#c9d8ff"); R(l + w * 0.6, o.y - h + y + 11, w * 0.3, 1, "#4a70e0"); } for (let i = 0; i < w; i += 4) R(l + i, o.y - h + 2, 2, 3 + hasz(i + 2) * 6, "#ffffff"); },
+  mur(o, w, h, l, c, dr, zla) { R(l + dr, o.y - h, w, h, "#1a3699"); for (let y = 0, i = 0; y < h; y += 7, i++) for (let x = i % 2 ? -5 : 0; x < w; x += 11) { const a = Math.max(0, x), b = Math.min(w, x + 10); if (b > a) R(l + a + dr, o.y - h + y, b - a, Math.min(6, h - y), hasz(i * 9 + x) > 0.7 ? "#5069c4" : "#3d55ad"); } R(l - 2 + dr, o.y - h - 3, w + 4, 4, "#7f93dc"); if (zla) oczy(o, 40, h, o.y - h * 0.5); },
+  krata(o, w, h, l) { if (o.slowo === "dziurawy") { for (let x = 0; x < w; x += 26) { R(l + x, o.y - h, 7, h, "#5468b4"); R(l + x, o.y - h, 7, 1, "#a9bcff"); } return; } R(l, o.y - h, w, 2, "#a9bcff"); R(l, o.y - 1, w, 1, "#5468b4"); for (let x = 0; x < w; x += 6) R(l + x, o.y - h, 2, h, "#7f93dc"); },
+  ser(o, w, h, l, c, dr, zla) { for (let i = 0; i < h; i++) { const q = i / h, s = q < 0.45 ? (q / 0.45) * w * 0.85 + w * 0.15 : w; R(l + w - s + dr, o.y - h + i, s, 1, q < 0.45 ? "#ffe0b0" : "#f0c48c"); } R(l + dr, o.y - Math.max(1, h * 0.08), w, Math.max(1, h * 0.08), "#c8823f"); if (o.slowo === "dziurawy") return; if (zla) oczy(o, w, h, o.y - h * 0.4); },
+  balon(o, w, h, l, c, dr, zla) { const u = h * 0.68; for (let i = 0; i < h - u; i++) R(c + Math.sin(i * 0.6 + czas * 2) * 1.2, o.y - h + u + i, 1, 1, "#dfe6ff"); elipsa(c + dr, o.y - h + u / 2, w / 2, u / 2, "#c93a68"); elipsa(c + dr + w * 0.08, o.y - h + u * 0.58, w * 0.36, u * 0.36, "#a3264d"); elipsa(c + dr - w * 0.18, o.y - h + u * 0.3, w * 0.1, u * 0.13, "#ffe3ec"); R(c - 1, o.y - h + u, 3, 2, "#7a1535"); if (zla) oczy(o, w, h, o.y - h + u * 0.45); },
+  lampa(o, w, h, l, c, dr, zla) { const s = o.slowo === "swiecacy", q = h * 0.36; R(c - Math.max(1, w * 0.08), o.y - h + q, Math.max(2, w * 0.18), h - q, "#5468b4"); R(c - w * 0.35, o.y - 2, w * 0.7, 2, "#5468b4"); R(c - w * 0.42 + dr, o.y - h + 2, w * 0.84, q, s ? "#f0c48c" : "#263568"); if (s) R(c - w * 0.18, o.y - h + 4, w * 0.36, q - 4, "#ffffff"); R(c - w / 2 + dr, o.y - h, w, 2, "#7f93dc"); R(c - w / 2 + dr, o.y - h + q + 1, w, 2, "#7f93dc"); R(c - 1, o.y - h - 2, 2, 2, "#7f93dc"); if (zla) oczy(o, w * 1.4, h, o.y - h * 0.8); },
+  duch(o, w, h, l, c, dr, zla) {
+    const y = o.y - 3 + (spokojnie.matches ? 0 : Math.sin(czas * 2 + o.faza) * 2); g.globalAlpha = (o.slowo === "swiecacy" ? 1 : 0.92) * (1 - o.znik * (o.slowo === "swiecacy" ? 0 : 0.72)); const kol = o.slowo === "swiecacy" ? "#fff3dc" : "#cdd9ff";
+    elipsa(c + dr, y - h * 0.62, w / 2, h * 0.38, kol, -1, 0); R(l + dr, Math.round(y - h * 0.62), w, Math.round(y - h * 0.13) - Math.round(y - h * 0.62), kol); for (let i = 0; i < 4; i++) R(l + dr + i * w / 4, Math.round(y - h * 0.13), w / 4 - Math.max(1, w * 0.05), h * (0.08 + (Math.sin(czas * 4 + i * 2) + 1) * 0.04), kol); R(l + dr + w * 0.82, y - h * 0.6, w * 0.18, h * 0.48, "#9db1f0");
+    const s = c + o.zwrot * w * 0.1, e = w * 0.09; for (const k of [-1, 1]) elipsa(s + k * w * 0.18, y - h * 0.62, e, o.boi ? e * 0.5 : e * 1.5, zla ? "#d8386c" : "#060b24"); elipsa(s, y - h * 0.4, w * 0.1, o.boi ? 1 : h * 0.08, "#060b24"); g.globalAlpha = 1;
+  },
+  cma(o, w, h, l, c, dr, zla) { const m = 0.35 + Math.abs(Math.sin(czas * (o.slowo === "lekki" ? 13 : 2))) * 0.65; for (const k of [-1, 1]) { elipsa(c + k * w * 0.27, o.y - h * 0.6, w * 0.24 * m, h * 0.42, "#dfe6ff"); elipsa(c + k * w * 0.2, o.y - h * 0.3, w * 0.16 * m, h * 0.28, "#a9bcff"); elipsa(c + k * w * 0.28, o.y - h * 0.62, w * 0.09 * m, h * 0.14, "#a3264d"); } R(c - w * 0.05, o.y - h * 0.8, Math.max(1, w * 0.1), h * 0.75, zla ? "#a3264d" : "#8996c4"); },
+  ognisko(o, w, h, l, c) { const f = o.slowo === "goracy"; if (f) for (const [q, s, k] of [[1, 0.4, "#a3264d"], [0.78, 0.28, "#d8386c"], [0.55, 0.18, "#f0c48c"], [0.32, 0.09, "#ffffff"]]) for (let i = 0; i < h * q; i++) { const z = i / (h * q), b = w * s * Math.sin(Math.PI * Math.min(1, 0.25 + z * 0.75)) * 1.3; R(c - b + Math.sin(czas * 9 + i * 0.5) * z * 2, o.y - 2 - i, b * 2, 1, k); } R(l, o.y - h * 0.18, w, h * 0.18, "#7b4a24"); R(l + w * 0.1, o.y - h * 0.3, w * 0.8, h * 0.13, "#5a3315"); R(l, o.y - h * 0.18, Math.max(1, w * 0.12), h * 0.18, "#c8823f"); },
+  ksiezyc(o, w, h, l, c, dr, zla) { const m = o.y - h / 2; elipsa(c + dr, m, w / 2, h / 2, "#dfe6ff"); [[-0.2, -0.14, 0.08], [0.16, 0.12, 0.11], [-0.04, 0.27, 0.06], [0.22, -0.22, 0.05], [-0.32, 0.12, 0.05]].forEach(([x, y, s]) => elipsa(c + x * w + dr, m + y * h, s * w, s * h * 0.8, "#b7c4f2")); if (zla) oczy(o, w * 0.6, h, m - 4); else { const z = o.slowo === "lekki"; for (const k of [-1, 1]) R(c + k * 9 - 2, m - 5, 4, z ? 1 : 4, "#3c4770"); if (z) R(c - 4, m + 5, 8, 1, "#3c4770"); else elipsa(c, m + 8, 3, 4, "#3c4770"); } },
+};
+function jezioroRys(o) {
+  const l = lewy(o), [w, h] = wym(o), p = o.top; R(l, 0, w, 400, "#0a1440"); if (p > 0.5) { R(l, 3, w, 400, "#1f49c8"); for (let x = 0; x < w; x += 3) { const y = 3 + Math.round(Math.sin(x * 0.18 + czas * 3) * 1.2); R(l + x, y, 3, 2, "#a9bcff"); R(l + x, y + 2, 3, 3, "#3f70f0"); } for (let i = 0; i < 9; i++) { const f = (czas * 0.6 + hasz(i + 4)) % 1; R(l + 8 + hasz(i) * (w - 16), 34 - f * 28, 2, 2, "#7ea3ff"); } }
+  else { R(l, 0, w, 400, "#2c5be0"); R(l, 0, w, 7, "#a9c4ff"); R(l, 0, w, 2, "#ffffff"); for (let i = 0; i < 9; i++) { const x = l + 6 + hasz(i + 20) * (w - 26); R(x, 3 + hasz(i) * 3, 8 + hasz(i + 3) * 10, 1, "#ffffff"); R(x, 12 + hasz(i + 7) * 24, 2, 2, "#7ea3ff"); } }
+}
+const ZET = ["###", "..#", ".#.", "#..", "###"];
+function rysuj() {
+  const w = spokojnie.matches ? 0 : wstrzas; KX = Math.round(kam + (w ? los(-2, 2) * w : 0)); ZY = zy + (w ? Math.round(los(-2, 2) * w) : 0);
+  g.drawImage(tlo, 0, 0); warstwa(0.15, -34, 9, "#13266c", 0); warstwa(0.32, -20, 7, "#0e1c55", 34, "#0e1c55"); warstwa(0.55, -7, 4, "#0a1440", 46, "#0a1440");
+  for (const o of rzeczy) if (o.k === "jezioro") jezioroRys(o);
+  if (rzecz("krata")) R(430, -59, 270, 60, "#0a1440");
+
+  const T = "#04081c", TR = L.zima ? "#dfe9ff" : "#2f5bea", TR2 = L.zima ? "#8ea6ff" : "#1a3699", ost = L.teren.length - 1;
+  L.teren.forEach(([a0, b0, y], nrT) => {
+    const a = nrT ? a0 : -40, b = nrT === ost ? b0 + 40 : b0, od = Math.max(a, KX - 4), doo = Math.min(b, KX + VW + 4); if (od >= doo) return;
+    R(a, y, b - a, 400, T); R(a, y, b - a, L.zima ? 4 : 2, TR2); R(a, y, b - a, L.zima ? 2 : 1, TR);
+    for (let x = Math.ceil(od); x < doo - 2; x++) {
+      const q = hasz(x * 1.7);
+      if (L.zima) { if (q > 0.7) R(x, y - 1, 2, 1, TR); if (q < 0.1) R(x, y + 3, 2, 2, TR); }
+      else if (q > 0.62) { const h = 1 + Math.floor(hasz(x * 3.1) * 4), s = spokojnie.matches ? 0 : Math.round(Math.sin(czas * 1.6 + x * 0.13) * 0.7); R(x, y - h + 1, 1, h, TR2); R(x + (h > 2 ? s : 0), y - h, 1, 1, TR); }
+      if (!L.zima && q < 0.022) { R(x, y - 5, 1, 5, TR2); R(x - 1, y - 7, 3, 2, "#d8386c"); R(x, y - 7, 1, 1, "#f0c48c"); } if (hasz(x * 7.7) > 0.93) R(x, y + 6 + hasz(x * 2.2) * 40, 2, 1, "#0f1d52");
+    }
+    if (nrT) R(a, y + 1, 1, 300, TR2); if (nrT !== ost) R(b - 1, y + 1, 1, 300, TR2);
+  });
+  for (const [a, b] of L.kolce || []) { R(a, 15, b - a, 400, T); for (let x = a; x < b; x += 8) for (let i = 0; i < 12; i++) R(x + 4 - i / 3, 4 + i, Math.max(1, i / 1.5), 1, i < 3 ? "#e58aa6" : i % 4 ? "#a3264d" : "#7a1535"); }
+
+  for (const o of rzeczy) if (o.k === "brama" && o.prz) { const p = rzecz(o.prz), a = srodek(p) + wym(p)[0] / 2 + 3; for (let x = a; x < srodek(o) - 6; x += 6) R(x, o.dno + 5, 3, 1, p.wcis ? "#f0c48c" : "#3d55ad"); }
+
+  // budka z ciepłym światłem: cel
+  const by = domY, sw = 0.75 + (spokojnie.matches ? 0 : Math.sin(czas * 5) * 0.06); g.globalAlpha = 0.13 * sw; elipsa(BUDKA + 8, by - 9, 34, 26, "#f0c48c"); g.globalAlpha = 0.2 * sw; elipsa(BUDKA + 8, by - 9, 21, 17, "#f0c48c"); g.globalAlpha = 1;
+  R(BUDKA - 6, by - 18, 30, 18, "#7b4a24"); for (let i = 0; i < 4; i++) R(BUDKA - 6, by - 14 + i * 4, 30, 1, "#5a3315"); for (let i = 0; i < 11; i++) R(BUDKA - 10 + i * 1.6, by - 18 - i, 38 - i * 3.2, 1, i < 2 ? "#7a1535" : "#a3264d"); R(BUDKA + 3, by - 12, 12, 12, "#f0c48c"); R(BUDKA + 5, by - 14, 8, 2, "#f0c48c"); R(BUDKA + 6, by - 5, 6, 5, "#c8823f");
+
+  const wyb = r.znika > 0 || wygrana ? null : cel();
+  for (const o of rzeczy) {
+    const [ow, oh] = wym(o), c = srodek(o), m = o.y - oh / 2; if (c + ow < KX - 40 || c - ow > KX + VW + 40) continue;
+    if (o.slowo === "swiecacy") { g.globalAlpha = 0.14; elipsa(c, m, ow / 2 + 26, oh / 2 + 22, "#f0c48c"); g.globalAlpha = 0.22; elipsa(c, m, ow / 2 + 13, oh / 2 + 11, "#f0c48c"); g.globalAlpha = 1; }
+    if (o.slowo === "niewidzialny") g.globalAlpha = spokojnie.matches ? 0.14 : 0.13 + Math.sin(czas * 2) * 0.05;
+    rysujRzecz(o, o === wyb); g.globalAlpha = 1;
+    if (o.slowo === "lodowaty" && o.k !== "jezioro") { R(c - ow * 0.35, o.y - oh, ow * 0.7, 1, "#ffffff"); for (let i = 0; i < ow * 0.6; i += 4) R(c - ow * 0.3 + i, o.y - oh + 1, 1, 1 + hasz(i + 1) * 3, "#dfe9ff"); }
+    if (o.slowo === "dziurawy" && o.k !== "krata" && o.k !== "jezioro") for (const [x, y, s] of [[-0.22, -0.18, 0.15], [0.2, -0.3, 0.1], [0.12, 0.12, 0.17], [-0.26, 0.28, 0.1]].concat(oh > ow * 2 ? [[0.1, 0.36, 0.2], [-0.05, -0.02, 0.2]] : [])) elipsa(c + x * ow, m + y * oh, Math.max(1.5, s * Math.min(ow, 50)), Math.max(1.5, s * Math.min(ow, 50) * 0.9), "#0a1440");
+    if (o.slowo === "dziurawy" && o.k === "mur") { R(c - ow * 0.5, o.y - 24, ow, 24, "#0a1440"); R(c - ow * 0.4, o.y - 27, ow * 0.8, 3, "#0a1440"); }
+  }
+  for (const q of kule) { elipsa(q.x, q.y, 5, 4, "#a3264d"); elipsa(q.x + Math.sign(q.v), q.y, 3.4, 3, "#f0c48c"); elipsa(q.x + Math.sign(q.v) * 1.5, q.y, 1.6, 1.6, "#ffffff"); }
+
+  // pies
+  if (r.znika <= 0 && !r.wDomu) {
+    if (swieciPies()) { g.globalAlpha = 0.2; elipsa(r.x, r.y - 7, 22 * r.skala, 18 * r.skala, "#f0c48c"); g.globalAlpha = 1; }
+    const bieg = Math.abs(r.vx) > 9, n = !r.ziemia ? NOGI.bieg1 : bieg ? (Math.floor(r.faza / 8 / r.skala) % 2 ? NOGI.bieg1 : NOGI.bieg2) : NOGI.stoi, W = [...TULOW, ...n].map(q => [...q]);
+    OGON[Math.floor(czas * (r.pysk || wygrana ? 9 : 3)) % 2].forEach(([i, j]) => { W[j][i] = "a"; });
+    if (czas % 3.4 < 0.12 || jest("spiacy")) W[3][13] = "t";
+    const p = spokojnie.matches ? 0 : r.plask, sx = r.skala * (1 + p * 0.2), sy = r.skala * (1 - p * 0.24 + (!r.ziemia && r.vy < 0 ? 0.08 : 0)), dx = r.oszol > 0 ? Math.sin(r.oszol * 50) * 2 : 0;
+    const B = jest("zly") ? { ...BARWY, k: "#ff2f68", a: "#6b5a80", d: "#4a3c60" } : jest("lekki") ? { ...BARWY, a: "#c5d1fa", d: "#9dade8" } : jest("goracy") ? { ...BARWY, a: "#d8386c", d: "#a3264d", l: "#ffe3b8" } : jest("swiecacy") ? { ...BARWY, a: "#fff3dc", d: "#f0c48c", l: "#ffffff" } : jest("ciezki") ? { ...BARWY, a: "#56628c", d: "#39446a" } : jest("lodowaty") ? { ...BARWY, a: "#c9dcff", d: "#7ea3ff", t: "#a9c4ff", l: "#ffffff" } : jest("skoczny") ? { ...BARWY, a: "#8fb0ff", d: "#5c82ea" } : BARWY;
+    if (!r.ziemia) { const z = podstawa(r.x); if (z < 900) R(r.x - 6 * r.skala, z, 12 * r.skala, 1, "#0a1338"); }
+    if (jest("szybki") && bieg) for (let i = 0; i < 3; i++) R(r.x - r.zwrot * (12 + i * 5) - 5, r.y - 3 - i * 4, 10, 1, "#8ea6ff");
+    if (jest("niewidzialny")) g.globalAlpha = 0.32;
+    wzor(W.map(q => q.join("")), r.x - 8.5 * sx + dx, r.y - 13 * sy, B, r.zwrot < 0, sx, sy); g.globalAlpha = 1;
+  }
+  for (const q of pyl) { if (q.c === "z") ZET.forEach((s, j) => [...s].forEach((e, i) => { if (e === "#") R(q.x + i, q.y + j - 5, 1, 1, "#dfe6ff"); })); else R(q.x, q.y, q.t > 0.35 ? 2 : 1, q.t > 0.35 ? 2 : 1, q.c); }
+  if (L.zima) { for (let i = 0; i < 60; i++) { const x = (hasz(i) * VW + Math.sin(czas + i) * 6 - kam * (0.3 + hasz(i + 5) * 0.5) + 9000) % VW, y = (hasz(i + 8) * VH + (spokojnie.matches ? 0 : czas * (10 + hasz(i + 2) * 16))) % VH; g.fillStyle = i % 3 ? "#8ea6ff" : "#ffffff"; g.fillRect(x | 0, y | 0, 1, 1); } }
+  else for (let i = 0; i < 16; i++) { const x = hasz(i + 9) * KONIEC + Math.sin(czas * 0.5 + i * 2) * 14, z = podstawa(x), y = (z > 900 ? 0 : z) - 10 - hasz(i + 3) * 66 + Math.sin(czas * 0.8 + i) * 8; if (Math.sin(czas * 1.7 + i * 1.9) > -0.2) R(x, y, 1, 1, "#f0c48c"); }
+  if (L.ciemno) mrok(); if (przej > 0 && !spokojnie.matches) zaslona();
+}
+let mrokP = null;
+function mrok() {
+  if (!mrokP || mrokP.width !== VW || mrokP.height !== VH) { mrokP = document.createElement("canvas"); mrokP.width = VW; mrokP.height = VH; }
+  const m = mrokP.getContext("2d"), zr = [[BUDKA + 8, domY - 9, 50]]; m.globalCompositeOperation = "source-over"; m.clearRect(0, 0, VW, VH); m.fillStyle = "rgba(4,7,24,0.9)"; m.fillRect(0, 0, VW, VH); m.globalCompositeOperation = "destination-out";
+  for (const o of rzeczy) { const [, h] = wym(o); if (o.slowo === "swiecacy") zr.push([srodek(o), o.y - h * 0.7, 92 + o.s * 40]); if (o.slowo === "goracy") zr.push([srodek(o), o.y - h / 2, 50]); if (o.k === "duch") zr.push([srodek(o), o.y - h * 0.6, 22]); }
+  if (r.znika <= 0) zr.push([r.x, r.y - 7, swieciPies() ? 98 : 30]);
+  for (const [k, a] of [[1, 0.35], [0.8, 0.45], [0.6, 0.6], [0.4, 0.8]]) { m.fillStyle = `rgba(0,0,0,${a})`; for (const [x, y, s0] of zr) { const s = s0 * k + (spokojnie.matches ? 0 : Math.sin(czas * 6) * 0.8), cx = Math.round(x - KX), cy = Math.round(y + ZY); for (let q = -Math.ceil(s); q < s; q++) { const z = Math.round(Math.sqrt(Math.max(0, s * s - q * q))); m.fillRect(cx - z, cy + q, z * 2, 1); } } }
+  g.drawImage(mrokP, 0, 0);
+}
+function zaslona() { const s = (1 - przej) ** 2 * VW * 1.2, cx = Math.round(r.x - KX), cy = Math.round(r.y - 7 + ZY); g.fillStyle = "#04081c"; for (let y = 0; y < VH; y++) { const q = Math.abs(y - cy), z = q < s ? Math.round(Math.sqrt(s * s - q * q)) : -1; if (z < 0) g.fillRect(0, y, VW, 1); else { g.fillRect(0, y, Math.max(0, cx - z), 1); g.fillRect(cx + z, y, VW, 1); } } }
+
+/* ---------- napisy w świecie ---------- ostre, więc osobno od pikseli */
+const napisy = $("#napisy"), podpE = document.createElement("div"), podpQ = document.createElement("div"), podpS = document.createElement("div"); podpE.className = podpQ.className = podpS.className = "podp";
+podpS.innerHTML = "<kbd>←</kbd><kbd>→</kbd>idź <kbd>spacja</kbd>skacz";
+let elSlow = {}, bylE = "", bylQ = "";
+function postaw(el, x, y) { el.style.transform = `translate(${((x - kam) * SK).toFixed(1)}px, ${((y + zy) * SK).toFixed(1)}px) translate(-50%, -100%)`; }
+function rysujNapisy(dt) {
+  const o = r.znika > 0 || wygrana ? null : cel();
+  for (const q of slowa) {
+    const wl = rzeczy.find(z => z.slowo === q.n), e = elSlow[q.n]; let x, y, rodz = "m";
+    if (wl) { const [, h] = wym(wl); x = srodek(wl); y = Math.max(wl.y - h - 5, -zy + 92 / SK); rodz = wl.rodz; if (wl.k === "krata" || wl.k === "deska" || wl.k === "jezioro") x = Math.max(lewy(wl) + 14, Math.min(lewy(wl) + wym(wl)[0] - 14, wl === o ? r.x + 30 : x)); } else if (r.pysk === q.n) { x = r.x + r.zwrot * 11 * r.skala; y = r.y - 1.5 * r.skala; } else { x = r.x; y = r.y - psiH() - 5; }
+    if (wl && wl === o) x = Math.max(kam + 24, Math.min(kam + VW - 24, x));
+    const k = q.nowe ? 1 : Math.min(1, dt * (wl ? 13 : 20)); q.x += (x - q.x) * k; q.y += (y - q.y) * k; q.nowe = false;
+    const t = FORMY[q.n][rodz]; if (e.textContent !== t) e.textContent = t; e.classList.toggle("brzuch", r.brzuch === q.n); e.style.visibility = r.wDomu && !wl ? "hidden" : ""; postaw(e, q.x, q.y);
+  }
+  const te = o ? (r.pysk ? (o.slowo ? "zamień" : "daj") : "zabierz") : "", tq = wygrana ? "" : r.wypad > 0 ? "wypadło przez dziurę" : r.pysk ? (r.brzuch ? "połknij to" : "połknij") : r.brzuch ? "wypluj" : "";
+  if (te !== bylE) { bylE = te; if (te) podpE.innerHTML = `<kbd>E</kbd>${te}`; podpE.classList.toggle("widac", !!te); const b = $('[data-k="e"]'); b.textContent = te || "weź"; b.disabled = !te; }
+  if (tq !== bylQ) { bylQ = tq; if (tq) podpQ.innerHTML = (r.wypad > 0 ? "" : "<kbd>Q</kbd>") + tq; podpQ.classList.toggle("widac", !!tq); const b = $('[data-k="q"]'); b.textContent = r.wypad > 0 ? "wypadło" : tq || "połknij"; b.disabled = !tq; }
+  if (o) { const [, h] = wym(o), dl = o.k === "krata" || o.k === "deska"; postaw(podpE, Math.max(kam + 26, Math.min(kam + VW - 26, dl ? Math.max(lewy(o) + 14, Math.min(lewy(o) + wym(o)[0] - 14, r.x + 30)) : srodek(o))), (q => !o.slowo ? Math.max(q, -zy + 92 / SK) : q - 11 >= -zy + 92 / SK ? q - 11 : Math.max(q, -zy + 92 / SK) + 11)(o.y - h - 5)); }
+  if (tq) postaw(podpQ, r.x, r.y + 15);
+  if (Math.abs(r.x - (L.x || 40)) > 22) ruszyl = true; podpS.classList.toggle("widac", !ruszyl); if (!ruszyl) postaw(podpS, Math.max(r.x, kam + 44), 17);
+}
+
+/* ---------- poziomy, koniec i sterowanie ---------- */
+let zapis = { naj: 0, sp: {} }; try { zapis = Object.assign(zapis, JSON.parse(localStorage.getItem("rocky-gra") || "{}")); } catch {}
+for (const q of Object.keys(zapis.sp)) if (/^\d+$/.test(q)) { zapis.sp[+q === 9 ? "Wszystko naraz" : POZIOMY[q].t] = zapis.sp[q]; delete zapis.sp[q]; } // stary zapis z 10 poziomami
+function zapisz() { try { localStorage.setItem("rocky-gra", JSON.stringify(zapis)); } catch {} }
+function pokazKoniec() {
+  const linie = [...rzeczy.filter(o => o.slowo).map(o => `${o.id}.${KODOWE[o.slowo][o.rodz]} = true;`), ...(r.brzuch ? [`rocky.${KODOWE[r.brzuch].m} = true;`] : []), ...(r.pysk ? [`rocky.wPysku = "${FORMY[r.pysk].m}";`] : [])];
+  const id = linie.join(""), s = zapis.sp[L.t] = zapis.sp[L.t] || [], nowy = !s.includes(id), ost = nr === POZIOMY.length - 1; if (nowy) s.push(id); zapis.naj = Math.max(zapis.naj, Math.min(nr + 1, POZIOMY.length - 1)); zapisz();
+  const k = $("#koniec"); k.className = ""; k.innerHTML = `<h1>${nowy && s.length > 1 ? "Kolejny sposób!" : ost ? "To już wszystkie poziomy" : "Rocky w domu"}</h1><pre></pre><p></p><p class="ile"></p><div class="rzad"><button type="button" class="dalej">${ost ? "Wybierz poziom" : "Następny poziom"}</button><button type="button" class="inaczej">Spróbuj inaczej</button></div>`;
+  k.querySelector("pre").textContent = L.regula.replace(/ \{ /g, " {\n  ").replace(/; \}/g, ";\n}").replace(";  ", ";\n"); k.querySelector("p").textContent = L.opis; k.querySelector(".ile").textContent = `Twoje sposoby na ten poziom: ${s.length}`;
+  k.hidden = false; k.querySelector(".dalej").onclick = () => ost ? pokazPoziomy() : wczytaj(nr + 1); k.querySelector(".inaczej").onclick = odNowa; k.querySelector(".dalej").focus({ preventScroll: true }); k.scrollTop = 0;
+}
+function pokazPoziomy() {
+  if (pauza) { zamknij(); return; } pauza = true; const k = $("#koniec"); k.className = "lista"; k.innerHTML = `<h1>Poziomy</h1><div class="rzad"><button type="button" class="dalej">Wróć do gry</button><button type="button" class="inaczej wskaz">Podpowiedź</button></div><p class="wsk"></p><ol></ol>`;
+  POZIOMY.forEach((p, i) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = `${i + 1}. ${p.t}`; b.disabled = i > zapis.naj; if (i === nr) b.className = "tu"; b.onclick = () => wczytaj(i); li.append(b); k.querySelector("ol").append(li); });
+  k.querySelector(".wskaz").onclick = () => { k.querySelector(".wsk").textContent = L.wsk; }; k.querySelector(".dalej").onclick = () => { if (wygrana) odNowa(); else zamknij(); }; k.hidden = false; k.querySelector(".tu").focus({ preventScroll: true }); k.scrollTop = 0;
+}
+function zamknij() { pauza = false; $("#koniec").hidden = true; if (document.activeElement) document.activeElement.blur(); $("#gra").focus({ preventScroll: true }); }
+function wczytaj(i) { nr = i; odNowa(); }
+function odNowa() {
+  nowyStan(); przej = 1; kamY = 0; klaw.lewo = klaw.prawo = klaw.skok = false; $("#kod").replaceChildren(); $("#tytul").textContent = `${nr + 1}. ${L.t}`;
+  for (const e of Object.values(elSlow)) e.remove(); elSlow = {}; for (const q of slowa) { const e = document.createElement("div"); e.className = "slowo"; e.dataset.s = q.n; napisy.prepend(e); elSlow[q.n] = e; }
+  rozmiar(); zamknij();
+}
+const KL = { ArrowLeft: "lewo", KeyA: "lewo", ArrowRight: "prawo", KeyD: "prawo", Space: "skok", ArrowUp: "skok", KeyW: "skok", KeyE: "e", KeyQ: "q" };
+function wcisnij(k, w) { if (w) obudzDzwiek(); if (k === "e") { if (w) akcjaE(); } else if (k === "q") { if (w) akcjaQ(); } else { if (k === "skok" && w) r.bufor = 0.13; klaw[k] = w; } }
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return; const k = KL[e.code];
+  if (e.code === "KeyR" && !e.repeat) { odNowa(); return; }
+  if (e.code === "Escape" && !e.repeat) { if (!wygrana) pokazPoziomy(); return; }
+  if (!k || !$("#koniec").hidden) return; if (e.code === "Space" && e.target.closest && e.target.closest("button")) return;
+  e.preventDefault(); if (!e.repeat) wcisnij(k, true);
+});
+addEventListener("keyup", e => { const k = KL[e.code]; if (k && k.length > 1) wcisnijPusc(k); });
+function wcisnijPusc(k) { klaw[k] = false; }
+addEventListener("blur", () => { klaw.lewo = klaw.prawo = klaw.skok = false; });
+document.querySelectorAll(".stery button").forEach(b => {
+  const k = b.dataset.k; b.addEventListener("pointerdown", e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} b.classList.add("trzymany"); wcisnij(k, true); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(z => b.addEventListener(z, () => { b.classList.remove("trzymany"); if (k.length > 1) wcisnijPusc(k); })); b.addEventListener("contextmenu", e => e.preventDefault());
+});
+$("#odnowa").onclick = odNowa;
+$("#poziomy").onclick = () => { if (!wygrana) pokazPoziomy(); };
+$("#dzwiek").onclick = () => { glosno = !glosno; obudzDzwiek(); $("#dzwiek").textContent = "Dźwięk: " + (glosno ? "tak" : "nie"); $("#dzwiek").blur(); };
+
+let poprz = 0, reszta = 0;
+function klatka(t) {
+  const dt = Math.min(0.05, (t - poprz) / 1000 || 0); poprz = t; reszta += dt; while (reszta >= 1 / 120) { if (!pauza) krok(1 / 120); reszta -= 1 / 120; }
+  const c = celKam(); kam += (c - kam) * (1 - Math.exp(-dt * 5)); if (L.gora) { kamY += (Math.max(0, Math.min(135, -r.y - zyB * 0.42)) - kamY) * (1 - Math.exp(-dt * 6)); zy = Math.round(zyB + kamY); } rysuj(); rysujNapisy(dt); requestAnimationFrame(klatka);
+}
+napisy.append(podpE, podpQ, podpS); nr = zapis.naj; odNowa();
+new ResizeObserver(rozmiar).observe($("#gra")); $("#gra").focus({ preventScroll: true }); requestAnimationFrame(klatka);
+</script>
+</body>
+</html>
